@@ -3,10 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dev Singhal · NeoPOP</title>
+<title>Dev Singhal · Product designer</title>
+<meta name="description" content="Dev Singhal is a product designer in India who designs, animates and builds: case studies, side projects, motion work and 3D.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dev Singhal · Product designer">
+<meta property="og:description" content="Case studies, side projects, motion work and 3D by Dev Singhal, a product designer who designs, animates and builds.">
+<meta property="og:url" content="https://dev-singhal.github.io/Dev-Singhal-portfolio/">
+<meta property="og:image" content="https://dev-singhal.github.io/Dev-Singhal-portfolio/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dev-singhal.github.io/Dev-Singhal-portfolio/og.jpg">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="claude:search" content="A one-page personal portfolio for a product designer, in a dark, quiet single-column layout. On load, dashed blueprint guide lines draw across the screen and the content blurs into focus inside them. Below a short bio sits a grid of rounded tiles: a rotating selected-work reel, a stack of side-project cards, a motion tile, an experience tile and a bookshelf of tools, plus a playground page of ticket-style cards linking to live side projects and an experience page laid out like a resume.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -1052,7 +1060,7 @@ document.getElementById('rgrid').innerHTML=RIVE.map(([f,t,hint])=>`<figure class
  const rio=new IntersectionObserver(es=>es.forEach(async e=>{
   const c=e.target,f=c.dataset.riv,sm=RIVE.find(r=>r[0]===f)[3];
   if(e.isIntersecting){
-   if(!inst.has(f)){inst.set(f,null);try{const R=await loadLib();const j=await (await fetch('rive/'+f+'.json')).json();const bin=Uint8Array.from(atob(j.riv),ch=>ch.charCodeAt(0));const r=new R.Rive({buffer:bin.buffer,canvas:c,stateMachines:sm,autoplay:true,layout:new R.Layout({fit:R.Fit.Contain}),onLoad(){r.resizeDrawingSurfaceToCanvas();c.nextElementSibling.style.opacity=0}});inst.set(f,r)}catch(err){c.nextElementSibling.textContent='could not load'}}
+   if(!inst.has(f)){inst.set(f,null);try{const R=await loadLib();let buf;try{const rr=await fetch('rive/'+f+'.riv');if(!rr.ok)throw 0;buf=await rr.arrayBuffer()}catch(_){const j=await (await fetch('rive/'+f+'.json')).json();buf=Uint8Array.from(atob(j.riv),ch=>ch.charCodeAt(0)).buffer}const r=new R.Rive({buffer:buf,canvas:c,stateMachines:sm,autoplay:true,layout:new R.Layout({fit:R.Fit.Contain}),onLoad(){r.resizeDrawingSurfaceToCanvas();c.nextElementSibling.style.opacity=0}});inst.set(f,r)}catch(err){c.nextElementSibling.textContent='could not load'}}
    else inst.get(f)?.play(sm);
   }else inst.get(f)?.pause();
  }),{rootMargin:'300px 0px'});
