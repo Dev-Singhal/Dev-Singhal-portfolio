@@ -1374,6 +1374,54 @@ const boot=()=>{
   const scan=()=>document.querySelectorAll('video[data-poster]:not([data-pw]),iframe[data-src]:not([data-pw])').forEach(el=>{el.setAttribute('data-pw','');io.observe(el)});
   scan();addEventListener('hashchange',()=>setTimeout(scan,60));setTimeout(scan,1500);
 })();
+
+/* ===== Analytics (PostHog, US region) =====
+   Visit the site once with ?notrack to stop counting your own visits on that browser (?track turns it back on). */
+(()=>{
+  const KEY='phc_qeMdCBMecthxazNgA6sMXTYruRpsPYVXKNYSAD5WLfTu',HOST='https://us.i.posthog.com';
+  try{const q=new URLSearchParams(location.search);if(q.has('notrack'))localStorage.setItem('ph_off','1');if(q.has('track'))localStorage.removeItem('ph_off')}catch(_){}
+  let off=false;try{off=localStorage.getItem('ph_off')==='1'}catch(_){}
+  if(off||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||navigator.webdriver){window.track=()=>{};return}
+  const Q=[];let ready=false;
+  const NAMES={'':'Home',top:'Home',work:'Work',playground:'Playground',motion:'Motion',experience:'Experience',toolkit:'Toolkit',bloq:'Case study: Bloq',spotify:'Case study: Spotify',tripmates:'Case study: TripMates'};
+  const page=()=>NAMES[location.hash.slice(1)]||'Home';
+  const track=window.track=(ev,props={})=>{props.page=props.page||page();ready?posthog.capture(ev,props):Q.push([ev,props])};
+  const pv=()=>track('$pageview',{$current_url:location.href,page:page()});
+  let last=null;const view=()=>{const p=page();if(p===last)return;last=p;pv()};
+  view();addEventListener('hashchange',view);
+  const start=()=>{
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init(KEY,{api_host:HOST,person_profiles:'identified_only',capture_pageview:false,capture_pageleave:true,autocapture:true,
+      session_recording:{maskAllInputs:true},enable_heatmaps:true});
+    ready=true;Q.splice(0).forEach(([e,p])=>posthog.capture(e,p));
+  };
+  const later=()=>('requestIdleCallback' in window)?requestIdleCallback(start,{timeout:3000}):setTimeout(start,1200);
+  document.readyState==='complete'?later():addEventListener('load',later,{once:true});
+
+  /* named events */
+  const label=a=>(a.getAttribute('aria-label')||a.textContent||'').trim().replace(/\s+/g,' ').slice(0,80);
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a,button');if(!a)return;
+    const href=a.getAttribute('href')||'';
+    if(a.id==='t-light'||a.id==='t-dark')return track('theme_switched',{theme:a.id.slice(2)});
+    if(a.classList.contains('fsbtn'))return track('slides_fullscreen');
+    if(a.id==='mail')return; /* tracked as email_copied */
+    if(/drive\.google\.com/.test(href))return track('resume_opened');
+    if(/linkedin\.com/.test(href))return track('linkedin_opened');
+    if(/^https?:\/\/github\.com\/Dev-Singhal\/?$/.test(href))return track('github_opened');
+    if(/^#(bloq|spotify|tripmates)$/.test(href))return track('case_study_opened',{study:href.slice(1),from:page()});
+    if(/^https?:/.test(href)){
+      const where=page();
+      const ev=where==='Playground'?'playground_app_opened':where==='Toolkit'?'toolkit_link_opened':'outbound_link';
+      return track(ev,{label:label(a),url:href});
+    }
+  },true);
+  document.getElementById('mail')?.addEventListener('click',()=>track('email_copied'));
+  const tiles={w:'Work',g:'Playground',m:'Motion',e:'Experience',t:'Toolkit'};
+  addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||/input|textarea/i.test(e.target.tagName))return;const k=e.key.toLowerCase();if(tiles[k]&&!document.getElementById('home').hidden)track('shortcut_used',{key:k.toUpperCase(),opened:tiles[k]})});
+  /* someone clicked into a prototype: the iframe takes focus */
+  addEventListener('blur',()=>{setTimeout(()=>{const f=document.activeElement;if(f&&f.tagName==='IFRAME'&&!f._t){f._t=1;track('prototype_used',{prototype:/tmproto/.test(f.src)?'TripMates':'Spotify'})}},0)});
+})();
 </script>
 </body>
 </html>
