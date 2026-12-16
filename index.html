@@ -53,6 +53,8 @@ html.booting [data-boot]{opacity:0;filter:blur(10px);animation:fallback 0s 2.5s 
 #cur .cl b{font:500 13px/1 var(--sans)}
 #cur .cl kbd{font:500 10px/1 var(--mono);padding:3px 5px;border-radius:3px;background:color-mix(in srgb,var(--on-teal) 16%,transparent)}
 #cur.lbl .cl{opacity:1;scale:1}
+#cur .cl kbd:empty{display:none}
+#cur .cl:has(kbd:empty){padding:5px 10px}
 #cur.down i{scale:.7}
 </style>
 <div id="cur" aria-hidden="true"><i></i><span class="cl"><b></b><kbd></kbd></span></div>
@@ -298,7 +300,7 @@ footer a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
 .social{margin-left:auto;display:flex;gap:18px}
 </style>
 <footer data-boot data-g>
-  <a href="mailto:devsinghal2301@gmail.com" id="mail">devsinghal2301@gmail.com</a>
+  <a href="mailto:devsinghal2301@gmail.com" id="mail" data-cur="Click to copy" data-key="">devsinghal2301@gmail.com</a>
   <span class="copied" id="copied" aria-live="polite"></span>
   <span class="social"><a href="https://drive.google.com/drive/folders/13FHfsLuZHAQCZw5OtWuA8qMJD1X5Pd3E" target="_blank" rel="noopener">Resume</a><a href="https://www.linkedin.com/in/dev-singhal-a1558a225/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Dev-Singhal" target="_blank" rel="noopener">GitHub</a></span>
 </footer>
@@ -1273,7 +1275,13 @@ const tools=[['Figma','#f24e1e','#fff'],['Framer','#ededed','#111'],['Rive','#1d
 document.getElementById('shelf').innerHTML=tools.map(([t,b,c],i)=>`<span class="sp" style="background:${b};color:${c};height:${54+((i*37)%22)}px;width:${15+((i*13)%7)}px">${t}</span>`).join('');
 
 /* footer email copy */
-document.getElementById('mail').addEventListener('click',e=>{const cp=document.getElementById('copied');navigator.clipboard?.writeText('devsinghal2301@gmail.com').then(()=>{cp.textContent='copied';setTimeout(()=>cp.textContent='',1600)}).catch(()=>{})});
+document.getElementById('mail').addEventListener('click',e=>{const m=e.currentTarget,cp=document.getElementById('copied');
+  if(!navigator.clipboard)return; /* no clipboard: let the mail link open */
+  e.preventDefault();
+  navigator.clipboard.writeText('devsinghal2301@gmail.com').then(()=>{
+    cp.textContent='copied';m.dataset.cur='Copied!';const lb=document.querySelector('#cur .cl b');if(lb&&document.getElementById('cur').dataset.k==='mail')lb.textContent='Copied!';
+    clearTimeout(m._t);m._t=setTimeout(()=>{cp.textContent='';m.dataset.cur='Click to copy';if(lb&&document.getElementById('cur').dataset.k==='mail')lb.textContent='Click to copy'},1600)
+  }).catch(()=>{location.href=m.href})});
 
 /* keyboard shortcuts */
 const keys={w:'work',g:'play',m:'motion',e:'exp',t:'tools'};
