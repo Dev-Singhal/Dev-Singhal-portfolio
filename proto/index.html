@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotify Launch Interactions</title>
+<meta name="claude:search" content="An interactive phone prototype of a song recognition feature in a music app. Tap through the app to the search tab and trigger listening.">
+<style>
+  :root{
+    --bg-black:#0a0a0a;
+    --page-bg:#0d1710;
+    --surface:#1c1c1e;
+    --surface-2:#262628;
+    --accent:#1ed760;
+    --text-1:#ffffff;
+    --text-2:#a7a7a7;
+    --text-3:#6f6f72;
+    --spring: cubic-bezier(0.32, 0.72, 0, 1);
+    --spring-soft: cubic-bezier(0.34, 1.15, 0.64, 1);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0; height:100%; background:var(--page-bg); font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif;}
+  body{
+    display:flex; align-items:center; justify-content:center;
+    min-height:100vh; overflow:hidden; padding:24px;
+  }
+
+  .stage-wrap{
+    display:flex; flex-direction:column; align-items:center; gap:14px;
+  }
+
+  .stage-caption{
+    font-size:13px; color:#8a8378; letter-spacing:.01em; text-align:center; max-width:320px;
+  }
+  .stage-caption b{ color:#3c372f; font-weight:600; }
+
+  .phone{
+    position:relative;
+    width:360px;
+    height:778px;
+    border-radius:54px;
+    background:#000;
+    padding:12px;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.5), 0 2px 0 rgba(255,255,255,.04) inset;
+    overflow:hidden;
+    flex-shrink:0;
+  }
+  .screen{
+    position:relative;
+    width:100%; height:100%;
+    border-radius:42px;
+    overflow:hidden;
+    background:#000;
+    isolation:isolate;
+  }
+  .notch{
+    position:absolute; top:10px; left:50%; transform:translateX(-50%);
+    width:120px; height:30px; background:#000; border-radius:20px; z-index:50;
+  }
+
+  /* ---------- HOME SCREEN ---------- */
+  #homeLayer{
+    position:absolute; inset:0;
+    z-index:1;
+  }
+  #homeImg{
+    width:100%; height:100%; object-fit:cover; display:block;
+    -webkit-user-select:none; user-select:none; pointer-events:none;
+  }
+  .hotspot{
+    position:absolute;
+    cursor:pointer;
+    border-radius:26%;
+  }
+  .hotspot:active .hotspot-icon{ transform:scale(0.88); }
+  .hotspot-icon{
+    position:absolute; inset:0;
+    transition: transform .15s var(--spring-soft);
+    border-radius:26%;
+  }
+
+  /* ---------- MORPH OVERLAY (shared ghost element for zoom transitions) ---------- */
+  .morph{
+    position:absolute;
+    background:#000;
+    z-index:95;
+    overflow:hidden;
+    pointer-events:none;
+  }
+  .morph-content{
+    position:absolute; inset:0;
+    opacity:0;
+  }
+
+  /* ---------- SPOTIFY FULL APP ---------- */
+  #spotifyApp{
+    position:absolute; inset:0;
+    z-index:85;
+    background:var(--bg-black);
+    color:var(--text-1);
+    display:flex; flex-direction:column;
+    opacity:0;
+    pointer-events:none;
+  }
+  #spotifyHomeImg{
+    position:absolute; inset:0;
+    width:100%; height:100%; object-fit:cover;
+    -webkit-user-select:none; user-select:none; pointer-events:none;
+  }
+
+  /* ---------- SEARCH SCREEN ---------- */
+  #searchScreen{
+    position:absolute; inset:0;
+    z-index:87;
+    background:#000;
+    opacity:0;
+    pointer-events:none;
+  }
+  #searchScreenImg{
+    position:absolute; inset:0;
+    width:100%; height:100%; object-fit:cover;
+    -webkit-user-select:none; user-select:none; pointer-events:none;
+  }
+  .app-topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:56px 20px 14px;
+  }
+  .app-greeting{ font-size:21px; font-weight:800; letter-spacing:-.01em; }
+  .avatar{
+    width:30px; height:30px; border-radius:50%;
+    background:linear-gradient(135deg,#ff6a3d,#c026d3);
+  }
+  .chip-row{
+    display:flex; gap:8px; padding:2px 20px 14px; overflow-x:auto; scrollbar-width:none;
+  }
+  .chip-row::-webkit-scrollbar{display:none;}
+  .chip{
+    flex-shrink:0;
+    background:var(--surface-2); color:var(--text-1);
+    font-size:13px; font-weight:600;
+    padding:8px 16px; border-radius:20px;
+    white-space:nowrap;
+  }
+  .chip.active{ background:var(--text-1); color:#000; }
+
+  .app-scroll{ flex:1; overflow-y:auto; padding-bottom:110px; }
+  .app-scroll::-webkit-scrollbar{ display:none; }
+
+  .grid2{
+    display:grid; grid-template-columns:1fr 1fr; gap:10px;
+    padding:6px 20px 22px;
+  }
+  .mix-tile{
+    display:flex; align-items:center; gap:0;
+    background:var(--surface-2); border-radius:6px; overflow:hidden;
+    height:56px;
+  }
+  .mix-tile img.cover{ width:56px; height:56px; flex-shrink:0; }
+  .mix-tile span{
+    font-size:13px; font-weight:600; padding:0 10px; line-height:1.2;
+  }
+
+  .section-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    padding:8px 20px 12px;
+  }
+  .section-title{ font-size:19px; font-weight:800; letter-spacing:-.01em; }
+  .section-link{ font-size:12px; color:var(--text-2); font-weight:600; }
+
+  .hscroll{
+    display:flex; gap:14px; padding:0 20px 26px; overflow-x:auto; scrollbar-width:none;
+  }
+  .hscroll::-webkit-scrollbar{ display:none; }
+  .card{
+    flex-shrink:0; width:130px;
+  }
+  .card .cover{
+    width:130px; height:130px; border-radius:6px; margin-bottom:8px;
+  }
+  .card .cover.round{ border-radius:50%; }
+  .card-title{ font-size:13px; font-weight:700; line-height:1.25; }
+  .card-sub{ font-size:11.5px; color:var(--text-2); margin-top:2px; }
+
+  .cover{
+    background-size:cover; background-position:center;
+  }
+  .cv1{ background:linear-gradient(145deg,#8b3fd9,#3a1a6b); }
+  .cv2{ background:linear-gradient(145deg,#ff8a3d,#b0202a); }
+  .cv3{ background:linear-gradient(145deg,#2ec4b6,#0a5c66); }
+  .cv4{ background:linear-gradient(145deg,#f4c95d,#c9622a); }
+  .cv5{ background:linear-gradient(145deg,#4b6cff,#1a1a5e); }
+  .cv6{ background:linear-gradient(145deg,#ff5da2,#7a1a5e); }
+  .cv7{ background:linear-gradient(160deg,#3a3a3c,#111); position:relative; }
+  .cv7::after{
+    content:"♥"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-size:34px; color:var(--text-1); opacity:.9;
+  }
+
+  .tabbar{
+    position:absolute; left:0; right:0; bottom:0;
+    display:flex; justify-content:space-around;
+    padding:10px 8px 30px;
+    background:linear-gradient(to top, rgba(0,0,0,.95), rgba(0,0,0,0));
+    z-index:5;
+  }
+  .tab{ display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .tab svg{ width:22px; height:22px; }
+  .tab span{ font-size:10px; color:var(--text-3); font-weight:600; }
+  .tab.active span{ color:var(--text-1); }
+  .tab.active svg{ stroke:var(--text-1); fill:var(--text-1); }
+  .tab svg{ stroke:var(--text-3); fill:none; }
+
+  .app-close{
+    position:absolute; top:16px; right:16px; z-index:20;
+    width:30px; height:30px; border-radius:50%;
+    background:rgba(0,0,0,.4); backdrop-filter:blur(6px);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--text-1); font-size:15px;
+  }
+
+  /* ---------- MINI PLAYER (shortcut widget) ---------- */
+  #miniPlayer{
+    position:absolute;
+    left:10px; right:10px; bottom:96px;
+    height:58px;
+    background:#2a2a2c;
+    border-radius:10px;
+    display:flex; align-items:center; gap:10px;
+    padding:0 10px;
+    box-shadow:0 12px 24px -8px rgba(0,0,0,.5);
+    opacity:0; transform:translateY(16px) scale(0.94);
+    pointer-events:none;
+    z-index:70;
+  }
+  #miniPlayer.show{ pointer-events:auto; }
+  .mini-cover{
+    width:40px; height:40px; border-radius:5px; flex-shrink:0;
+    background:linear-gradient(145deg,#ff8a3d,#b0202a);
+  }
+  .mini-meta{ flex:1; min-width:0; }
+  .mini-title{ font-size:13px; font-weight:700; color:var(--text-1); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mini-artist{ font-size:11.5px; color:var(--text-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mini-btn{
+    width:30px; height:30px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    color:var(--text-1);
+  }
+  .mini-btn svg{ width:18px; height:18px; }
+  .mini-close{ color:var(--text-3); }
+  .mini-close svg{ width:15px; height:15px; }
+
+  /* ---------- LISTENING (song recognition) SCREEN ---------- */
+  #listenScreen{
+    position:absolute; inset:0;
+    background:#121212;
+    opacity:0; pointer-events:none;
+    z-index:90;
+    overflow:hidden;
+    transform: translateY(0%);
+  }
+  #lsVideo{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  #lsStatic{
+    position:absolute; inset:0;
+    opacity:0; pointer-events:none;
+    transition:opacity .25s ease;
+    background:#121212;
+  }
+  #lsStatic.show{ opacity:1; pointer-events:auto; }
+  #lsStaticImg{
+    position:absolute; inset:0;
+    width:100%; height:100%; object-fit:cover;
+    -webkit-user-select:none; user-select:none; pointer-events:none;
+  }
+
+  .ls-topbar-cover{
+    position:absolute; top:0; left:0; right:0;
+    height:15%;
+    background:#121212;
+    z-index:5;
+    display:flex; flex-direction:column; justify-content:flex-end;
+    padding-bottom:14px;
+  }
+  .ls-status-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 26px; margin-top:16px; margin-bottom:auto;
+  }
+  .ls-time{ color:#fff; font-size:15px; font-weight:600; letter-spacing:-.01em; }
+  .ls-status-icons{ display:flex; align-items:center; gap:5px; }
+  .ls-nav-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 20px;
+  }
+  .ls-chev{ width:34px; height:34px; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  .ls-chev svg{ width:16px; height:16px; }
+  .ls-pausebtn{
+    width:44px; height:44px; border-radius:50%;
+    background:#2a2a2a;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+  }
+  .ls-pausebtn svg{ width:18px; height:18px; }
+
+  /* ---------- MATCH FOUND SCREEN ---------- */
+  #matchFound{
+    position:absolute; inset:0;
+    z-index:91;
+    background:#0a0f0d;
+    opacity:0; pointer-events:none;
+    transition: opacity .3s ease;
+  }
+  #matchFound.show{ opacity:1; pointer-events:auto; }
+  #matchFoundImg{
+    position:absolute; inset:0;
+    width:100%; height:100%; object-fit:cover;
+    -webkit-user-select:none; user-select:none; pointer-events:none;
+  }
+  .mf-eq{
+    position:absolute;
+    left:86.7%; top:63.9%; width:8.6%; height:3.4%;
+    display:flex; align-items:flex-end; justify-content:space-between;
+    gap:3%;
+  }
+  .mf-eq span{
+    flex:1;
+    background:#1ed760;
+    border-radius:1px;
+    transform-origin:bottom;
+    animation: mfEqBar 0.85s ease-in-out infinite;
+  }
+  .mf-eq span:nth-child(1){ height:55%; animation-delay:-0.6s; }
+  .mf-eq span:nth-child(2){ height:80%; animation-delay:-0.2s; }
+  .mf-eq span:nth-child(3){ height:100%; animation-delay:-0.8s; }
+  .mf-eq span:nth-child(4){ height:65%; animation-delay:-0.4s; }
+  @keyframes mfEqBar{
+    0%, 100%{ transform:scaleY(0.35); }
+    50%{ transform:scaleY(1); }
+  }
+
+
+  #nowPlaying{
+    position:absolute; inset:0;
+    background:linear-gradient(180deg,#3a2b3f 0%, #17141a 55%, #0c0b0e 100%);
+    color:var(--text-1);
+    display:flex; flex-direction:column;
+    opacity:0; pointer-events:none;
+    z-index:90;
+  }
+  .np-top{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:54px 20px 6px;
+  }
+  .np-chev{ width:34px; height:34px; display:flex; align-items:center; justify-content:center; }
+  .np-chev svg{ width:16px; height:16px; }
+  .np-label{ font-size:11px; font-weight:700; letter-spacing:.04em; color:var(--text-2); text-transform:uppercase; }
+  .np-art-wrap{
+    padding:26px 32px 10px; display:flex; justify-content:center;
+  }
+  .np-art{
+    width:100%; aspect-ratio:1/1; border-radius:10px;
+    background:linear-gradient(145deg,#ff8a3d,#b0202a);
+    box-shadow:0 20px 50px -12px rgba(0,0,0,.6);
+  }
+  .np-meta-row{
+    display:flex; align-items:flex-start; justify-content:space-between;
+    padding:22px 26px 4px;
+  }
+  .np-title{ font-size:21px; font-weight:800; letter-spacing:-.01em; }
+  .np-artist{ font-size:14px; color:var(--text-2); margin-top:4px; }
+  .np-heart{ width:26px; height:26px; margin-top:2px; }
+  .np-heart svg{ width:22px; height:22px; }
+
+  .np-progress{ padding:18px 26px 0; }
+  .np-bar{ height:3px; background:rgba(255,255,255,.25); border-radius:2px; position:relative; }
+  .np-bar-fill{ position:absolute; left:0; top:0; bottom:0; width:38%; background:var(--text-1); border-radius:2px; }
+  .np-times{ display:flex; justify-content:space-between; font-size:11px; color:var(--text-3); margin-top:6px; }
+
+  .np-controls{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 30px 0;
+  }
+  .np-ctrl{ display:flex; align-items:center; justify-content:center; color:var(--text-1); }
+  .np-ctrl svg{ width:20px; height:20px; }
+  .np-play{
+    width:64px; height:64px; border-radius:50%; background:var(--text-1); color:#000;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .np-play svg{ width:26px; height:26px; }
+  .np-side{ width:20px; height:20px; }
+  .np-side svg{ width:20px; height:20px; }
+
+  .np-bottom{
+    margin-top:auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 26px 40px;
+    color:var(--text-2);
+  }
+  .np-bottom svg{ width:17px; height:17px; }
+
+  .hint{
+    position:absolute; bottom:8px; left:50%; transform:translateX(-50%);
+    width:134px; height:5px; background:rgba(255,255,255,.65); border-radius:3px; z-index:95;
+  }
+
+  @media (max-width:420px){
+    .phone{ width:92vw; height:calc(92vw * 2.16); max-height:80vh; }
+  }
+  .stage-caption{display:none}
+  body{padding:8px}
+  .stage-wrap{transform-origin:center center}
+</style>
+</head>
+<body>
+
+<div class="stage-wrap">
+  <div class="phone">
+    <div class="screen" id="screen">
+      <div class="notch"></div>
+
+      <div id="homeLayer">
+        <img id="homeImg" src="img-0.webp" alt="Home screen" draggable="false">
+        <div class="hotspot" id="hsSpotify" style="left:7.5%; top:55.1%; width:15.5%; height:6.9%;">
+          <div class="hotspot-icon"></div>
+        </div>
+        <div class="hotspot" id="hsListen" style="left:29.7%; top:55.1%; width:15.5%; height:6.9%;">
+          <div class="hotspot-icon"></div>
+        </div>
+      </div>
+
+      <div class="morph" id="morphGhost"></div>
+
+      <div id="spotifyApp">
+        <img id="spotifyHomeImg" src="img-1.webp" alt="Spotify home" draggable="false">
+        <div class="app-close" id="closeSpotify">&#10005;</div>
+        <div class="hotspot" id="hsSpotifySearchTab" style="left:29.9%; top:91.7%; width:15%; height:7.4%;">
+          <div class="hotspot-icon"></div>
+        </div>
+        <div class="hotspot" id="hsSpotifyHomeTab" style="left:3.7%; top:91.7%; width:16.2%; height:7.4%;">
+          <div class="hotspot-icon"></div>
+        </div>
+      </div>
+
+      <div id="searchScreen">
+        <img id="searchScreenImg" src="img-2.webp" alt="Spotify search" draggable="false">
+        <div class="app-close" id="closeSearch">&#10005;</div>
+        <div class="hotspot" id="hsSearchHeadphone" style="left:72.1%; top:8.0%; width:13.7%; height:5.1%;">
+          <div class="hotspot-icon"></div>
+        </div>
+        <div class="hotspot" id="hsSearchHomeTab" style="left:3.7%; top:91.5%; width:17.4%; height:8.0%;">
+          <div class="hotspot-icon"></div>
+        </div>
+      </div>
+
+      <div id="listenScreen">
+        <video id="lsVideo" src="listen.mp4" muted playsinline preload="auto"></video>
+
+        <div id="lsStatic">
+          <img id="lsStaticImg" src="img-3.webp" alt="Tap to identify song" draggable="false">
+        </div>
+
+        <div class="ls-topbar-cover">
+          <div class="ls-status-row">
+            <div class="ls-time">9:41</div>
+            <div class="ls-status-icons">
+              <svg width="18" height="12" viewBox="0 0 18 12" fill="#fff"><rect x="0" y="7" width="3" height="5" rx=".5"/><rect x="4.5" y="5" width="3" height="7" rx=".5"/><rect x="9" y="3" width="3" height="9" rx=".5"/><rect x="13.5" y="0.5" width="3" height="11.5" rx=".5"/></svg>
+              <svg width="16" height="12" viewBox="0 0 16 12" fill="#fff"><path d="M8 10.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zM4.9 6.6a4.4 4.4 0 0 1 6.2 0l-1.3 1.3a2.6 2.6 0 0 0-3.6 0zM2.4 4.1a7.9 7.9 0 0 1 11.2 0l-1.3 1.3a6.1 6.1 0 0 0-8.6 0z"/></svg>
+              <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="1" y="1" width="20" height="10" rx="2.5" stroke="#fff" stroke-opacity=".5"/><rect x="2.5" y="2.5" width="17" height="7" rx="1.5" fill="#fff"/><rect x="22" y="4" width="1.6" height="4" rx="0.8" fill="#fff" fill-opacity=".5"/></svg>
+            </div>
+          </div>
+          <div class="ls-nav-row">
+            <div class="ls-chev" id="lsClose">
+              <svg viewBox="0 0 24 24" stroke="#fff" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+            <div class="ls-pausebtn" id="lsPause">
+              <svg viewBox="0 0 24 24" fill="#fff"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="matchFound">
+        <img id="matchFoundImg" src="img-4.webp" alt="Match found" draggable="false">
+        <div class="mf-eq">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="hotspot" id="mfClose" style="left:2%; top:6.5%; width:14%; height:6%;">
+          <div class="hotspot-icon"></div>
+        </div>
+        <div class="hotspot" id="hsMatchFoundHomeTab" style="left:3%; top:92.1%; width:16%; height:6.9%;">
+          <div class="hotspot-icon"></div>
+        </div>
+      </div>
+
+
+  </div>
+  <div class="stage-caption">Tap <b>Spotify</b> to open the app · tap <b>Search</b> in the tab bar · tap the headphone icon to trigger song recognition</div>
+</div>
+
+<script>
+const screen = document.getElementById('screen');
+const homeLayer = document.getElementById('homeLayer');
+const morphGhost = document.getElementById('morphGhost');
+const spotifyApp = document.getElementById('spotifyApp');
+const listenScreen = document.getElementById('listenScreen');
+
+const SPRING = getComputedStyle(document.documentElement).getPropertyValue('--spring').trim();
+
+function rectRelativeTo(el, parent){
+  const a = el.getBoundingClientRect();
+  const b = parent.getBoundingClientRect();
+  return { left:a.left-b.left, top:a.top-b.top, width:a.width, height:a.height };
+}
+
+/* ---------------- Spotify full-app morph open ---------------- */
+let spotifyOpen = false;
+function openSpotify(fromEl){
+  if(spotifyOpen) return;
+  spotifyOpen = true;
+  const r = rectRelativeTo(fromEl, screen);
+  const target = screen.getBoundingClientRect();
+
+  morphGhost.style.transition = 'none';
+  morphGhost.style.left = r.left+'px';
+  morphGhost.style.top = r.top+'px';
+  morphGhost.style.width = r.width+'px';
+  morphGhost.style.height = r.height+'px';
+  morphGhost.style.borderRadius = '26%';
+  morphGhost.style.opacity = '1';
+  morphGhost.style.background = '#121212';
+
+  requestAnimationFrame(()=>{
+    morphGhost.style.transition = `left .48s ${SPRING}, top .48s ${SPRING}, width .48s ${SPRING}, height .48s ${SPRING}, border-radius .48s ${SPRING}`;
+    morphGhost.style.left = '0px';
+    morphGhost.style.top = '0px';
+    morphGhost.style.width = target.width+'px';
+    morphGhost.style.height = target.height+'px';
+    morphGhost.style.borderRadius = '0%';
+  });
+
+  setTimeout(()=>{
+    spotifyApp.style.transition = 'opacity .22s ease';
+    spotifyApp.style.opacity = '1';
+    spotifyApp.style.pointerEvents = 'auto';
+    morphGhost.style.opacity = '0';
+  }, 430);
+}
+
+function closeSpotify(){
+  spotifyApp.style.transition = 'opacity .2s ease';
+  spotifyApp.style.opacity = '0';
+  spotifyApp.style.pointerEvents = 'none';
+  setTimeout(()=>{ spotifyOpen = false; }, 210);
+}
+
+document.getElementById('hsSpotify').addEventListener('click', function(){ openSpotify(this); });
+document.getElementById('closeSpotify').addEventListener('click', closeSpotify);
+
+/* ---------------- Search tab (within Spotify app) -> Search screen ---------------- */
+const searchScreen = document.getElementById('searchScreen');
+let searchOpen = false;
+
+function openSearchScreen(){
+  if(searchOpen) return;
+  searchOpen = true;
+  searchScreen.style.transition = 'opacity .28s ease';
+  searchScreen.style.opacity = '1';
+  searchScreen.style.pointerEvents = 'auto';
+}
+
+function closeSearchScreen(){
+  searchScreen.style.transition = 'opacity .2s ease';
+  searchScreen.style.opacity = '0';
+  searchScreen.style.pointerEvents = 'none';
+  setTimeout(()=>{ searchOpen = false; }, 210);
+}
+
+document.getElementById('hsSpotifySearchTab').addEventListener('click', openSearchScreen);
+document.getElementById('closeSearch').addEventListener('click', function(){
+  closeSearchScreen();
+  closeSpotify();
+});
+
+/* ---------------- Listen shortcut -> song recognition screen (real video) ---------------- */
+let listenOpen = false;
+const lsVideo = document.getElementById('lsVideo');
+const lsStatic = document.getElementById('lsStatic');
+
+function showListeningVideo(){
+  lsStatic.classList.remove('show');
+  lsVideo.style.display = 'block';
+  lsVideo.currentTime = 0;
+  lsVideo.play().catch(()=>{});
+}
+
+function showStaticIdle(){
+  lsVideo.pause();
+  lsVideo.style.display = 'none';
+  lsStatic.classList.add('show');
+}
+
+function openListenScreen(fromEl){
+  if(listenOpen) return;
+  listenOpen = true;
+  const r = rectRelativeTo(fromEl, screen);
+  const target = screen.getBoundingClientRect();
+
+  // Start playback synchronously, inside the click handler itself, so
+  // browser autoplay policies (which require a direct user-gesture call
+  // to play()) don't silently block it. It's hidden behind the morph
+  // ghost until the transition below reveals it.
+  showListeningVideo();
+
+  morphGhost.style.transition = 'none';
+  morphGhost.style.left = r.left+'px';
+  morphGhost.style.top = r.top+'px';
+  morphGhost.style.width = r.width+'px';
+  morphGhost.style.height = r.height+'px';
+  morphGhost.style.borderRadius = '26%';
+  morphGhost.style.opacity = '1';
+  morphGhost.style.background = '#121212';
+
+  requestAnimationFrame(()=>{
+    morphGhost.style.transition = `left .48s ${SPRING}, top .48s ${SPRING}, width .48s ${SPRING}, height .48s ${SPRING}, border-radius .48s ${SPRING}`;
+    morphGhost.style.left = '0px';
+    morphGhost.style.top = '0px';
+    morphGhost.style.width = target.width+'px';
+    morphGhost.style.height = target.height+'px';
+    morphGhost.style.borderRadius = '0%';
+  });
+
+  setTimeout(()=>{
+    listenScreen.style.transition = 'opacity .22s ease';
+    listenScreen.style.transform = 'translateY(0%)';
+    listenScreen.style.opacity = '1';
+    listenScreen.style.pointerEvents = 'auto';
+    morphGhost.style.opacity = '0';
+  }, 430);
+}
+
+function closeListenScreen(){
+  listenScreen.style.transition = `transform .42s ${SPRING}`;
+  listenScreen.style.transform = 'translateY(100%)';
+  lsVideo.pause();
+  setTimeout(()=>{
+    listenScreen.style.opacity = '0';
+    listenScreen.style.pointerEvents = 'none';
+    listenOpen = false;
+    // reset for next open
+    showListeningVideo();
+    lsVideo.pause();
+    lsVideo.currentTime = 0;
+
+    // chevron always returns to the Spotify app's home page
+    searchOpen = false;
+    searchScreen.style.transition = 'opacity .2s ease';
+    searchScreen.style.opacity = '0';
+    searchScreen.style.pointerEvents = 'none';
+
+    spotifyOpen = true;
+    spotifyApp.style.transition = '';
+    spotifyApp.style.opacity = '1';
+    spotifyApp.style.pointerEvents = 'auto';
+  }, 420);
+}
+
+document.getElementById('hsListen').addEventListener('click', function(){ openListenScreen(this); });
+document.getElementById('hsSearchHeadphone').addEventListener('click', function(){ openListenScreen(this); });
+document.getElementById('lsClose').addEventListener('click', closeListenScreen);
+document.getElementById('lsPause').addEventListener('click', showStaticIdle);
+document.getElementById('lsStatic').addEventListener('click', showListeningVideo);
+lsVideo.addEventListener('ended', function(){
+  // Guard against stray/late 'ended' events: only advance to Match Found
+  // if the listening flow is actually the active, visible screen right now.
+  if(!listenOpen) return;
+  if(lsStatic.classList.contains('show')) return;
+  if(parseFloat(getComputedStyle(listenScreen).opacity) < 0.5) return;
+  showMatchFound();
+});
+
+/* ---------------- Match found screen (after listening plays through once) ---------------- */
+const matchFound = document.getElementById('matchFound');
+
+function showMatchFound(){
+  matchFound.style.transform = 'translateY(0%)';
+  matchFound.classList.add('show');
+  listenScreen.style.opacity = '0';
+  listenScreen.style.pointerEvents = 'none';
+}
+
+function closeMatchFound(){
+  matchFound.style.transition = `transform .42s ${SPRING}`;
+  matchFound.style.transform = 'translateY(100%)';
+  setTimeout(()=>{
+    matchFound.classList.remove('show');
+    matchFound.style.transform = 'translateY(0%)';
+    listenOpen = false;
+    // reset listen screen for next open
+    listenScreen.style.transform = 'translateY(0%)';
+    showListeningVideo();
+    lsVideo.pause();
+    lsVideo.currentTime = 0;
+    requestAnimationFrame(()=>{ matchFound.style.transition = ''; });
+
+    // chevron on the match screen always returns to the Search page
+    spotifyOpen = true;
+    spotifyApp.style.transition = '';
+    spotifyApp.style.opacity = '1';
+    spotifyApp.style.pointerEvents = 'auto';
+    openSearchScreen();
+  }, 420);
+}
+
+document.getElementById('mfClose').addEventListener('click', closeMatchFound);
+
+/* ---------------- Home tab on any app screen -> back to iOS home screen ---------------- */
+function goHome(){
+  spotifyOpen = true;
+  spotifyApp.style.transition = '';
+  spotifyApp.style.opacity = '1';
+  spotifyApp.style.pointerEvents = 'auto';
+
+  searchOpen = false;
+  searchScreen.style.transition = 'opacity .2s ease';
+  searchScreen.style.opacity = '0';
+  searchScreen.style.pointerEvents = 'none';
+
+  listenOpen = false;
+  listenScreen.style.transition = 'opacity .2s ease';
+  listenScreen.style.transform = 'translateY(0%)';
+  listenScreen.style.opacity = '0';
+  listenScreen.style.pointerEvents = 'none';
+
+  matchFound.style.transition = 'opacity .2s ease';
+  matchFound.classList.remove('show');
+  matchFound.style.transform = 'translateY(0%)';
+
+  lsVideo.pause();
+  lsVideo.currentTime = 0;
+  showListeningVideo();
+}
+
+document.getElementById('hsSpotifyHomeTab').addEventListener('click', goHome);
+document.getElementById('hsSearchHomeTab').addEventListener('click', goHome);
+document.getElementById('hsMatchFoundHomeTab').addEventListener('click', goHome);
+</script>
+<script>{const w=document.querySelector('.stage-wrap');const fit=()=>{const s=Math.min(1,(innerHeight-16)/(w.offsetHeight||840),(innerWidth-16)/(w.offsetWidth||380));w.style.transform=`scale(${s})`};addEventListener('resize',fit);addEventListener('load',fit);fit()}</script>
+</body>
+</html>
