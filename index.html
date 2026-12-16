@@ -46,6 +46,7 @@ html.booting [data-boot]{opacity:0;filter:blur(10px);animation:fallback 0s 4s fo
 #cur{position:fixed;left:0;top:0;z-index:10000;pointer-events:none;opacity:0;transition:opacity .2s ease-out;will-change:transform}
 #cur i{display:block;width:14px;height:14px;background:var(--teal);translate:-50% -50%;transition:width .12s ease-out,height .12s ease-out,scale .1s ease-out}
 #cur.over i{width:8px;height:8px}
+#cur.txt i{width:3px;height:var(--th,18px)}
 #cur .cl{position:absolute;left:10px;top:0;translate:0 -50%;display:flex;align-items:center;gap:8px;padding:5px 6px 5px 10px;border-radius:6px;background:var(--teal);color:var(--on-teal);white-space:nowrap;opacity:0;scale:.85;transform-origin:left center;transition:opacity .15s ease-out,scale .15s ease-out}
 #cur .cl b{font:500 13px/1 var(--sans)}
 #cur .cl kbd{font:500 10px/1 var(--mono);padding:3px 5px;border-radius:3px;background:color-mix(in srgb,var(--on-teal) 16%,transparent)}
@@ -1282,9 +1283,17 @@ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||/input|textare
   const fine=matchMedia('(pointer:fine) and (min-width:769px)');
   const cur=document.getElementById('cur');
   const SEL='a,button,[tabindex],.tile,.tk,label,select,input';
+  /* text hover: thin bar sized to the line under the pointer */
+  const textH=(x,y)=>{let node,off;
+    if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);if(!p)return 0;node=p.offsetNode;off=p.offset}
+    else if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);if(!r)return 0;node=r.startContainer;off=r.startOffset}else return 0;
+    if(!node||node.nodeType!==3||!node.textContent.trim())return 0;
+    const rg=document.createRange();const a=Math.max(0,off-1),b=Math.min(node.length,off+1);if(a===b)return 0;rg.setStart(node,a);rg.setEnd(node,b);
+    for(const q of rg.getClientRects()){if(x>=q.left-3&&x<=q.right+3&&y>=q.top-1&&y<=q.bottom+1){const fs=parseFloat(getComputedStyle(node.parentElement).fontSize)||16;return Math.round(Math.max(12,Math.min(fs*1.15,64)))}}
+    return 0};
   const on=()=>{root.classList.toggle('cc',fine.matches);if(!fine.matches)cur.style.opacity=0};
   on();fine.addEventListener?.('change',on);
-  addEventListener('pointermove',e=>{if(!fine.matches||e.pointerType!=='mouse')return;cur.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;cur.style.opacity=1;cur.classList.toggle('over',!!e.target.closest?.(SEL));const t=e.target.closest?.('[data-cur]');if(t&&!home.hidden){if(cur.dataset.k!==t.id){cur.dataset.k=t.id;cur.querySelector('.cl b').textContent=t.dataset.cur;cur.querySelector('.cl kbd').textContent=t.dataset.key}cur.classList.add('lbl')}else cur.classList.remove('lbl')},{passive:true});
+  addEventListener('pointermove',e=>{if(!fine.matches||e.pointerType!=='mouse')return;cur.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;cur.style.opacity=1;const ov=!!e.target.closest?.(SEL);cur.classList.toggle('over',ov);const th=ov?0:textH(e.clientX,e.clientY);cur.classList.toggle('txt',!!th);if(th)cur.style.setProperty('--th',th+'px');const t=e.target.closest?.('[data-cur]');if(t&&!home.hidden){if(cur.dataset.k!==t.id){cur.dataset.k=t.id;cur.querySelector('.cl b').textContent=t.dataset.cur;cur.querySelector('.cl kbd').textContent=t.dataset.key}cur.classList.add('lbl')}else cur.classList.remove('lbl')},{passive:true});
   addEventListener('pointerdown',()=>cur.classList.add('down'));
   addEventListener('pointerup',()=>cur.classList.remove('down'));
   document.documentElement.addEventListener('mouseleave',()=>cur.style.opacity=0);
