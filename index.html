@@ -17,7 +17,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"></noscript>
 <script>try{var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}catch(e){}</script>
 <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('booting')}catch(e){}</script>
 <style>
@@ -31,7 +33,7 @@ html:root[data-theme=dark]{color-scheme:dark!important;--teal:#FF6467;--on-teal:
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background-color .3s}
 a{color:inherit}
 .wrap{width:min(480px,100% - 32px);margin:0 auto;padding:120px 0 80px;position:relative}
-html.booting [data-boot]{opacity:0;filter:blur(10px);animation:fallback 0s 4s forwards}
+html.booting [data-boot]{opacity:0;filter:blur(10px);animation:fallback 0s 2.5s forwards}
 [data-boot]{transition:opacity .8s var(--ease),filter .9s var(--ease)}
 @keyframes fallback{to{opacity:1;filter:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -91,17 +93,17 @@ html.booting [data-boot]{opacity:0;filter:blur(10px);animation:fallback 0s 4s fo
 @keyframes shimmer{0%{-webkit-mask-position:-60% 0;mask-position:-60% 0;opacity:.55}100%{-webkit-mask-position:160% 0;mask-position:160% 0;opacity:.55}}
 </style>
 <header>
-  <div class="top" data-boot data-g>
+  <div class="top" data-g>
     <div class="avatar"><img src="data:image/jpeg;base64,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" alt="Dev Singhal" width="48" height="48"></div>
     <div class="theme" role="group" aria-label="Theme">
       <button id="t-light" aria-label="Light theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <button id="t-dark" aria-label="Dark theme" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     </div>
   </div>
-  <div class="hello" data-boot data-g><b>Hey there, I'm Dev Singhal</b><span>a product designer based in India</span></div>
+  <div class="hello" data-g><b>Hey there, I'm Dev Singhal</b><span>a product designer based in India</span></div>
   <div class="bio">
-    <p data-boot data-g>I design it, animate it, and build it. Most recently I was product designer &amp; growth at <a class="hl b" href="#work">Bloq Quantum</a>, turning quantum computing into a no-code tool. Experiments that took hours now take minutes, and UI that took two weeks to ship goes out in 3–4 days.</p>
-    <p data-boot data-g>Before that I co-founded <a class="hl a" href="#experience">NovaTrove Labs</a>, interned at OneNDF, DAO Studios and Rakeback Medias, and led design at Level UP and SAE. I studied metallurgy at <a class="hl r" href="#experience">IIT Roorkee</a>, which taught me that most things bend if you apply enough heat. Now I spend the evenings <a class="hl b" href="#playground">building my own products</a>.</p>
+    <p data-g>I design it, animate it, and build it. Most recently I was product designer &amp; growth at <a class="hl b" href="#work">Bloq Quantum</a>, turning quantum computing into a no-code tool. Experiments that took hours now take minutes, and UI that took two weeks to ship goes out in 3–4 days.</p>
+    <p data-g>Before that I co-founded <a class="hl a" href="#experience">NovaTrove Labs</a>, interned at OneNDF, DAO Studios and Rakeback Medias, and led design at Level UP and SAE. I studied metallurgy at <a class="hl r" href="#experience">IIT Roorkee</a>, which taught me that most things bend if you apply enough heat. Now I spend the evenings <a class="hl b" href="#playground">building my own products</a>.</p>
   </div>
   <div class="rule" id="rule" data-boot data-g></div>
 </header>
@@ -185,8 +187,8 @@ html.booting [data-boot]{opacity:0;filter:blur(10px);animation:fallback 0s 4s fo
       </svg>
       </div>
     </div>
-    <div class="scene s2 phn" aria-hidden="true"><video muted loop playsinline preload="none" poster="work/tripmates.webp" data-src="work/tripmates.mp4"></video></div>
-    <div class="scene s3 phn" aria-hidden="true"><video muted loop playsinline preload="none" poster="work/spotify.webp" data-src="work/spotify.mp4"></video></div>
+    <div class="scene s2 phn" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="work/tripmates.webp" data-src="work/tripmates.mp4"></video></div>
+    <div class="scene s3 phn" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="work/spotify.webp" data-src="work/spotify.mp4"></video></div>
   </div>
   <span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
   <span class="pill" id="pill">Bloq Quantum · no-code quantum</span>
@@ -549,7 +551,7 @@ footer a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
       <h1>Designing a quantum development platform</h1>
       <p>As part of the founding team, I helped build the first version of a kind of software that didn't exist in the market yet.</p>
       <div class="facts"><div><span>Team</span><b>Me, 3 developers, 3 researchers</b></div><div><span>Scope</span><b>Desktop application</b></div><div><span>My role</span><b>Design and growth</b></div></div>
-      <div class="heroart" id="bhero"><img src="bloq/hero.webp" width="1400" height="1280" alt="The Bloq Quantum experiments screen on a laptop: the new experiment panel and the experiment list with statuses"></div>
+      <div class="heroart" id="bhero"><img loading="lazy" decoding="async" src="bloq/hero.webp" width="1400" height="1280" alt="The Bloq Quantum experiments screen on a laptop: the new experiment panel and the experiment list with statuses"></div>
     </section>
 
     <section id="b-problem">
@@ -725,7 +727,7 @@ footer a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
       <h1>What if Spotify had song recognition?</h1>
       <p>A concept for identifying a song by listening, built right into the Spotify listening experience.</p>
       <a class="btn3" href="#s-proto" data-jump="s-proto">Try the prototype<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-      <figure class="sphero"><img src="spotify/hero.webp" width="1400" height="933" alt="A phone with the Spotify listening screen being slipped into a jacket pocket"></figure>
+      <figure class="sphero"><img loading="lazy" decoding="async" src="spotify/hero.webp" width="1400" height="933" alt="A phone with the Spotify listening screen being slipped into a jacket pocket"></figure>
     </section>
 
     <section id="s-problem">
@@ -740,9 +742,9 @@ footer a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
       <div class="kick">02 · What exists?</div>
       <h2>Recognition lives in other apps</h2>
       <div class="exist">
-        <div class="pc"><span class="ic im"><img src="spotify/shazam.webp" alt=""></span><div><h3>Shazam</h3><p>Music recognition</p></div></div>
-        <div class="pc"><span class="ic im"><img src="spotify/soundhound.webp" alt=""></span><div><h3>SoundHound</h3><p>Music recognition</p></div></div>
-        <div class="pc"><span class="ic im" style="background:#fff"><img src="spotify/google.webp" alt=""></span><div><h3>Google</h3><p>Umm… you know this one already</p></div></div>
+        <div class="pc"><span class="ic im"><img loading="lazy" decoding="async" src="spotify/shazam.webp" alt=""></span><div><h3>Shazam</h3><p>Music recognition</p></div></div>
+        <div class="pc"><span class="ic im"><img loading="lazy" decoding="async" src="spotify/soundhound.webp" alt=""></span><div><h3>SoundHound</h3><p>Music recognition</p></div></div>
+        <div class="pc"><span class="ic im" style="background:#fff"><img loading="lazy" decoding="async" src="spotify/google.webp" alt=""></span><div><h3>Google</h3><p>Umm… you know this one already</p></div></div>
       </div>
       <p>But why should I need these when I'm already paying for Spotify Premium? Shouldn't it be the one-stop solution?</p>
       <p class="callout">So, what if Spotify built this feature?</p>
@@ -760,17 +762,17 @@ footer a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
           <li><button data-i="3" aria-current="false"><b>04</b><span>No match? You get a clear message and can try again</span></button></li>
         </ol>
         <div class="phs" id="sphone" aria-live="polite">
-          <img class="scr on" src="spotify/exp-1.webp" alt="Spotify Search screen with a new listen icon next to the camera">
-          <img class="scr" src="spotify/exp-2.webp" alt="Listening screen: Make sure speaker is close to song">
-          <img class="scr" src="spotify/exp-match.webp" alt="Match found screen showing the identified song">
-          <img class="scr" src="spotify/exp-3.webp" alt="No result screen with a Try again button">
+          <img loading="lazy" decoding="async" class="scr on" src="spotify/exp-1.webp" alt="Spotify Search screen with a new listen icon next to the camera">
+          <img loading="lazy" decoding="async" class="scr" src="spotify/exp-2.webp" alt="Listening screen: Make sure speaker is close to song">
+          <img loading="lazy" decoding="async" class="scr" src="spotify/exp-match.webp" alt="Match found screen showing the identified song">
+          <img loading="lazy" decoding="async" class="scr" src="spotify/exp-3.webp" alt="No result screen with a Try again button">
         </div>
       </div>
 
       <h2 style="margin-top:44px">Edge cases</h2>
       <div class="edges">
-        <div class="pc"><h3>The song is almost over</h3><p>You like a song in a bar and decide to recognise it. It's about to end, so you open Spotify, go to Search, tap the recognition icon and start listening. But by now the song is over. Frustrating, right? A shortcut on the home screen gives quick access.</p><div class="epanel two"><img src="spotify/edge-home.webp" alt="iPhone home screen with a Spotify listen shortcut, labelled Shortcut for quick access" loading="lazy"><img src="spotify/edge-modal.webp" alt="Prompt inside Spotify to add the listen shortcut to the home screen" loading="lazy"></div></div>
-        <div class="pc"><h3>It sounds like other songs</h3><p>With Spotify's huge catalogue, matching will be strong. But what if a song sounds like 3–4 others? Then the results show the strongest match first, with trailing matches below.</p><div class="epanel"><img src="spotify/exp-match.webp" alt="Match found screen, labelled: when the recommendation system matches 100% with a song" loading="lazy"><img src="spotify/edge-matches.webp" alt="Matches found screen with the best match on top and similar matches below" loading="lazy"></div></div>
+        <div class="pc"><h3>The song is almost over</h3><p>You like a song in a bar and decide to recognise it. It's about to end, so you open Spotify, go to Search, tap the recognition icon and start listening. But by now the song is over. Frustrating, right? A shortcut on the home screen gives quick access.</p><div class="epanel two"><img loading="lazy" decoding="async" src="spotify/edge-home.webp" alt="iPhone home screen with a Spotify listen shortcut, labelled Shortcut for quick access" loading="lazy"><img loading="lazy" decoding="async" src="spotify/edge-modal.webp" alt="Prompt inside Spotify to add the listen shortcut to the home screen" loading="lazy"></div></div>
+        <div class="pc"><h3>It sounds like other songs</h3><p>With Spotify's huge catalogue, matching will be strong. But what if a song sounds like 3–4 others? Then the results show the strongest match first, with trailing matches below.</p><div class="epanel"><img loading="lazy" decoding="async" src="spotify/exp-match.webp" alt="Match found screen, labelled: when the recommendation system matches 100% with a song" loading="lazy"><img loading="lazy" decoding="async" src="spotify/edge-matches.webp" alt="Matches found screen with the best match on top and similar matches below" loading="lazy"></div></div>
       </div>
     </section>
 
@@ -778,7 +780,7 @@ footer a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
       <div class="kick">04 · Prototype</div>
       <h2>Try it yourself</h2>
       <p>Tap Spotify to open the app, tap Search in the tab bar, then tap the headphone icon to start song recognition.</p>
-      <div class="protof"><iframe src="proto/index.html" title="Interactive prototype: song recognition in Spotify" loading="lazy"></iframe></div>
+      <div class="protof"><iframe data-src="proto/index.html" title="Interactive prototype: song recognition in Spotify" loading="lazy"></iframe></div>
       <p style="margin-top:20px;color:var(--ink)">Thanks for reading.</p>
       <div class="next" style="margin-top:28px"><a href="#work">← All work</a><a href="#bloq">Bloq case study →</a></div>
     </section>
@@ -819,7 +821,7 @@ footer a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
         <div class="pc"><b>01</b><p>Figma to a fully interactive prototype in 20 screens</p></div>
         <div class="pc"><b>02</b><p>Onboarding to group voting: a full travel-matching flow</p></div>
       </div>
-      <div class="tmhero"><video muted loop playsinline preload="none" poster="work/tripmates.webp" data-src="work/tripmates.mp4" aria-label="TripMates app opening"></video></div>
+      <div class="tmhero"><video muted loop playsinline preload="none" data-poster="work/tripmates.webp" data-src="work/tripmates.mp4" aria-label="TripMates app opening"></video></div>
     </section>
 
     <section id="t-slides">
@@ -837,7 +839,7 @@ footer a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
       <div class="kick">02 · Prototype</div>
       <h2>Try it yourself</h2>
       <p>The full flow from onboarding to group voting, running right here. Click through it like you would on a phone.</p>
-      <div class="tmproto"><iframe src="tmproto/index.html" title="Interactive prototype: TripMates" loading="lazy"></iframe></div>
+      <div class="tmproto"><iframe data-src="tmproto/index.html" title="Interactive prototype: TripMates" loading="lazy"></iframe></div>
       <p style="margin-top:20px;color:var(--ink)">Thanks for reading.</p>
       <div class="next" style="margin-top:28px"><a href="#work">← All work</a><a href="#spotify">Spotify case study →</a></div>
     </section>
@@ -1003,7 +1005,7 @@ const stack=document.getElementById('stack');
 stack.innerHTML=builds.map(b=>`<div class="card"><div class="meta"><span>${b.k}</span><b>${b.n}</b></div><h3>${b.t}</h3><p>${b.s}</p></div>`).join('');
 const CTA={'Web app':'Open app','Figma plugin':'Get plugin','Web game':'Play game'};
 const arrow='<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-document.getElementById('tickets').innerHTML=builds.map(b=>`<div class="tk pre"><div class="in"><div class="meta"><span>${b.k}</span><b>${b.n}</b></div><h3 class="pt"><img src="icons/${b.i}.webp" width="28" height="28" alt="">${b.t}</h3><p>${b.d}</p></div><a class="cta" href="${b.u}" target="_blank" rel="noopener" aria-label="${CTA[b.k]}: ${b.t}">${CTA[b.k]}${arrow}</a></div>`).join('');
+document.getElementById('tickets').innerHTML=builds.map(b=>`<div class="tk pre"><div class="in"><div class="meta"><span>${b.k}</span><b>${b.n}</b></div><h3 class="pt"><img loading="lazy" decoding="async" src="icons/${b.i}.webp" width="28" height="28" alt="">${b.t}</h3><p>${b.d}</p></div><a class="cta" href="${b.u}" target="_blank" rel="noopener" aria-label="${CTA[b.k]}: ${b.t}">${CTA[b.k]}${arrow}</a></div>`).join('');
 let cards=[...stack.children];
 const layout=()=>cards.forEach((c,i)=>{c.style.zIndex=20-i;c.style.transform=`translate(${i*5}px,${-i*5}px)`;c.style.opacity=i>3?0:1});
 layout();
@@ -1040,11 +1042,11 @@ const MOTION=[
  ['afterhours','The Weeknd concert opening visual',720,1280,'12s'],
  ['glitch','Writing my name with motion effects',1920,1080,'4s'],
  ['word','Giving smooth motion to the word',1920,1080,'5s']];
-document.getElementById('reel2').innerHTML=MOTION.map(([f,t,w,hh,d],i)=>`<figure class="mv pre"><video muted loop playsinline preload="none" width="${w}" height="${hh}" poster="motion/${f}.webp" data-src="motion/${f}.mp4" aria-label="${t}"></video><figcaption class="cap"><h3>${t}</h3><span class="meta"><b>${String(i+1).padStart(4,'0')}</b> · ${d}</span></figcaption></figure>`).join('');
+document.getElementById('reel2').innerHTML=MOTION.map(([f,t,w,hh,d],i)=>`<figure class="mv pre"><video muted loop playsinline preload="none" width="${w}" height="${hh}" data-poster="motion/${f}.webp" data-src="motion/${f}.mp4" aria-label="${t}"></video><figcaption class="cap"><h3>${t}</h3><span class="meta"><b>${String(i+1).padStart(4,'0')}</b> · ${d}</span></figcaption></figure>`).join('');
 /* blender: loops then stills */
 const B3D=[['jordan','Air Jordan',1920,1080,'6s',1],['donut','Donut',1080,1440,'8s',1],['buoy','Sea storm buoy',1920,1080,'13s',1],['factory','Factory',1920,1080,'3s',1],['minecraft','Minecraft fall',1920,1080,'4s',1],
  ['coffee','Coffee shop at night',1600,1200,'still',0],['room','Isometric living room',1080,1080,'still',0],['pokeball','Pokéball',1600,1200,'still',0],['glass','Glass of water',1600,1200,'still',0],['wine','Wine and grapes',1920,1080,'still',0]];
-document.getElementById('reel3').innerHTML=B3D.map(([f,t,w,hh,d,v],i)=>`<figure class="mv pre">${v?`<video muted loop playsinline preload="none" width="${w}" height="${hh}" poster="blender/${f}.webp" data-src="blender/${f}.mp4" aria-label="${t}"></video>`:`<img src="blender/${f}.webp" width="${w}" height="${hh}" alt="${t}, rendered in Blender" loading="lazy">`}<figcaption class="cap"><h3>${t}</h3><span class="meta"><b>${String(i+1).padStart(4,'0')}</b> · ${d}</span></figcaption></figure>`).join('');
+document.getElementById('reel3').innerHTML=B3D.map(([f,t,w,hh,d,v],i)=>`<figure class="mv pre">${v?`<video muted loop playsinline preload="none" width="${w}" height="${hh}" data-poster="blender/${f}.webp" data-src="blender/${f}.mp4" aria-label="${t}"></video>`:`<img loading="lazy" decoding="async" src="blender/${f}.webp" width="${w}" height="${hh}" alt="${t}, rendered in Blender" loading="lazy">`}<figcaption class="cap"><h3>${t}</h3><span class="meta"><b>${String(i+1).padStart(4,'0')}</b> · ${d}</span></figcaption></figure>`).join('');
 {
  const vids=[...document.querySelectorAll('.mv video')];
  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200px 0px'});
@@ -1079,7 +1081,7 @@ const WORK=[
  {n:'0003',k:'Audio · Concept',t:'What if Spotify had song recognition?',p:['Audio fingerprinting, prototyped inside Spotify','Song recognition, built into the listening experience'],th:'spotify',links:[['Read case study','#spotify']]}];
 {
  const bloqArt=document.querySelector('.scene.s1').innerHTML;
- const thumb=w=>w.th==='bloq'?`<div class="wt s1">${bloqArt}</div>`:`<div class="wt ${w.th==='tripmates'?'s2':'s3'}"><video muted loop playsinline preload="none" poster="work/${w.th}.webp" data-src="work/${w.th}.mp4"></video></div>`;
+ const thumb=w=>w.th==='bloq'?`<div class="wt s1">${bloqArt}</div>`:`<div class="wt ${w.th==='tripmates'?'s2':'s3'}"><video muted loop playsinline preload="none" data-poster="work/${w.th}.webp" data-src="work/${w.th}.mp4"></video></div>`;
  const arrow='<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
  document.getElementById('wgrid').innerHTML=WORK.map(w=>`<article class="wc pre">${thumb(w)}<div class="in"><div class="meta"><span>${w.k}</span><b style="color:var(--teal)">${w.n}</b></div><h3>${w.t}</h3><ul>${w.p.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="wcta">${w.links.map(([l,u])=>`<a class="cta" href="${u}"${u[0]==='#'?'':' target="_blank" rel="noopener"'}>${l}${arrow}</a>`).join('')}</div></article>`).join('');
  const wio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}));
@@ -1100,7 +1102,7 @@ const BSHOTS={'0-0':'bloq/ml-0.webp','0-1':'bloq/ml-1.webp','1-0':'bloq/opt-0.we
  const tabs=document.getElementById('ftabs'),fb=document.getElementById('flowbody');let fi=0,si=0;
  const arrowL='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>',arrowR='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>';
  tabs.innerHTML=FLOWS.map((f,i)=>`<button role="tab" data-i="${i}" aria-selected="${i===0}">${f.t}<i>0${i+1}</i></button>`).join('');
- const shotHTML=(f,fiN)=>f.shots.map((c,i)=>{const src=BSHOTS[fiN+'-'+i];return `<figure class="shot${i===0?' on':''}" style="margin:0"><div class="frame">${src?`<img src="${src}" alt="${c.replace(/"/g,'&quot;')}">`:`Screenshot ${i+1} of ${f.shots.length} · coming soon`}</div><figcaption>${c}</figcaption></figure>`}).join('');
+ const shotHTML=(f,fiN)=>f.shots.map((c,i)=>{const src=BSHOTS[fiN+'-'+i];return `<figure class="shot${i===0?' on':''}" style="margin:0"><div class="frame">${src?`<img loading="lazy" decoding="async" src="${src}" alt="${c.replace(/"/g,'&quot;')}">`:`Screenshot ${i+1} of ${f.shots.length} · coming soon`}</div><figcaption>${c}</figcaption></figure>`}).join('');
  const showShot=n=>{const sh=[...fb.querySelectorAll('.shot')];si=(n+sh.length)%sh.length;sh.forEach((s,k)=>s.classList.toggle('on',k===si));fb.querySelector('.snav i').textContent=`${si+1} / ${sh.length}`};
  const showFlow=i=>{fi=i;si=0;[...tabs.children].forEach((b,k)=>b.setAttribute('aria-selected',k===i));const f=FLOWS[i];
   fb.innerHTML=`<div class="flow"><h3>${f.h}</h3><p>${f.d}</p><div class="ps"><div class="pc"><span>PROBLEM</span><p>${f.p}</p></div><div class="pc sol"><span>SOLUTION</span><p>${f.s}</p></div></div><div class="shots">${shotHTML(f,i)}</div><div class="snav"><button data-d="-1" aria-label="Previous screenshot">${arrowL}</button><button data-d="1" aria-label="Next screenshot">${arrowR}</button><i>1 / ${f.shots.length}</i></div></div>`;
@@ -1314,8 +1316,8 @@ const boot=()=>{
   guides.innerHTML=html;
   requestAnimationFrame(()=>requestAnimationFrame(()=>guides.classList.add('draw')));
   const els=[...document.querySelectorAll('[data-boot]')];
-  setTimeout(()=>{els.forEach((el,i)=>{el.style.transitionDelay=i*55+'ms'});root.classList.remove('booting');els.forEach(el=>el.style.animation='none');showWork(0)},850);
-  setTimeout(()=>rule.classList.add('shine'),1400);
+  setTimeout(()=>{els.forEach((el,i)=>{el.style.transitionDelay=i*55+'ms'});root.classList.remove('booting');els.forEach(el=>el.style.animation='none');showWork(0)},380);
+  setTimeout(()=>rule.classList.add('shine'),900);
   setTimeout(()=>{guides.classList.add('gone');setTimeout(()=>guides.remove(),800);els.forEach(el=>el.style.transitionDelay='')},2300);
 };
 (document.fonts?document.fonts.ready:Promise.resolve()).then(boot,boot);
@@ -1327,7 +1329,7 @@ const boot=()=>{
   const strip=n=>{n.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));n.removeAttribute('id');
     ['data-boot','data-g','data-cur','data-key','tabindex','role','aria-label'].forEach(a=>n.removeAttribute(a));
     n.querySelectorAll('.key,.pill,.dots').forEach(e=>e.remove());
-    n.querySelectorAll('video').forEach(v=>{const u=v.dataset.src||v.getAttribute('src');if(u){v.src=u;v.preload='auto'}v.muted=true;v.autoplay=true;v.loop=true;v.playsInline=true});
+    n.querySelectorAll('video').forEach(v=>{const u=v.dataset.src||v.getAttribute('src');if(u){v.src=u;v.preload='auto'}if(v.dataset.poster)v.poster=v.dataset.poster;v.muted=true;v.autoplay=true;v.loop=true;v.playsInline=true});
     n.setAttribute('aria-hidden','true');return n};
   function mount(mini,make,size,sync){
     const box=size||S;
@@ -1354,6 +1356,15 @@ const boot=()=>{
     const sc={Bloq:'.s1',TripMates:'.s2',Spotify:'.s3'}[label];
     if(sc){const src=tile('work').querySelector(sc);mount(m,()=>{const d=document.createElement('div');d.className='reel';const k=src.cloneNode(true);k.classList.add('on');d.appendChild(k);return d},S)}
   });
+})();
+
+/* deferred media: posters and prototype iframes load only when their page is on screen */
+(()=>{
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);
+    if(el.tagName==='IFRAME'){el.src=el.dataset.src;el.removeAttribute('data-src')}
+    else if(el.dataset.poster){el.poster=el.dataset.poster;el.removeAttribute('data-poster')}}),{rootMargin:'400px 0px'});
+  const scan=()=>document.querySelectorAll('video[data-poster]:not([data-pw]),iframe[data-src]:not([data-pw])').forEach(el=>{el.setAttribute('data-pw','');io.observe(el)});
+  scan();addEventListener('hashchange',()=>setTimeout(scan,60));setTimeout(scan,1500);
 })();
 </script>
 </body>
