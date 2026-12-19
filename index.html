@@ -1382,7 +1382,7 @@ const boot=()=>{
   const KEY='phc_qeMdCBMecthxazNgA6sMXTYruRpsPYVXKNYSAD5WLfTu',HOST='https://us.i.posthog.com';
   try{const q=new URLSearchParams(location.search);if(q.has('notrack'))localStorage.setItem('ph_off','1');if(q.has('track'))localStorage.removeItem('ph_off')}catch(_){}
   let off=false;try{off=localStorage.getItem('ph_off')==='1'}catch(_){}
-  if(off||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||navigator.webdriver){window.track=()=>{};return}
+  if(off||location.hostname!=='dev-singhal.github.io'||navigator.webdriver){window.track=()=>{};return}
   /* per-person links: ?to=name tags every page, click and recording from that visitor (remembered on their browser) */
   let to=null;
   try{const q=new URLSearchParams(location.search),v=q.get('to');
@@ -1431,5 +1431,243 @@ const boot=()=>{
   addEventListener('blur',()=>{setTimeout(()=>{const f=document.activeElement;if(f&&f.tagName==='IFRAME'&&!f._t){f._t=1;track('prototype_used',{prototype:/tmproto/.test(f.src)?'TripMates':'Spotify'})}},0)});
 })();
 </script>
+<!-- ===== Game mode: XP, quests, levels ===== -->
+<style>
+.gm-hud{all:unset;position:fixed;top:16px;right:16px;z-index:60;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 10px;background:var(--card);border:1px solid var(--line-hi);box-shadow:var(--plunk);font:800 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);cursor:pointer;transition:translate .12s ease-in-out,box-shadow .12s ease-in-out}
+.gm-hud:active{translate:3px 3px;box-shadow:none}
+.gm-hud .lv{display:grid;place-items:center;width:26px;height:26px;background:var(--teal);color:var(--on-teal);font-size:12px;letter-spacing:0}
+.gm-hud .tx{display:grid;gap:5px;min-width:112px}
+.gm-hud .tx b{font-weight:800;display:flex;justify-content:space-between;gap:10px}
+.gm-hud .tx b i{font-style:normal;color:var(--label)}
+.gm-bar{height:6px;background:var(--line);position:relative;overflow:hidden}
+.gm-bar span{position:absolute;inset:0 auto 0 0;width:0;background:var(--teal);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.gm-hud.bump{animation:gmBump .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes gmBump{40%{scale:1.08}}
+.gm-hud .dot{position:absolute;top:-4px;right:-4px;width:9px;height:9px;background:var(--mark);display:none}
+.gm-hud.new .dot{display:block}
+
+.gm-toasts{position:fixed;left:16px;bottom:16px;z-index:70;display:grid;gap:8px;pointer-events:none}
+.gm-toast{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--teal);color:var(--on-teal);box-shadow:var(--plunk-acc);font:800 11px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;translate:-120% 0;transition:translate .35s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.gm-toast.in{translate:0 0}
+.gm-toast.out{opacity:0}
+.gm-toast b{font-size:13px;letter-spacing:.02em}
+.gm-toast small{display:block;font-weight:600;letter-spacing:.02em;text-transform:none;font-size:12px;opacity:.8;margin-top:2px}
+
+.gm-log{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s}
+.gm-log.open{opacity:1;pointer-events:auto}
+.gm-panel{width:min(460px,calc(100vw - 32px));max-height:min(640px,calc(100vh - 48px));overflow:auto;background:var(--card);border:1px solid var(--line-hi);box-shadow:1px 1px 0 var(--edge),2px 2px 0 var(--edge),3px 3px 0 var(--edge),4px 4px 0 var(--edge),5px 5px 0 var(--edge);padding:22px;translate:0 12px;transition:translate .25s cubic-bezier(.2,.8,.2,1)}
+.gm-log.open .gm-panel{translate:0 0}
+.gm-panel header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.gm-panel h2{font:700 26px/1.1 var(--serif);margin:0;color:var(--ink)}
+.gm-panel header p{margin:6px 0 0;color:var(--soft);font-size:13px}
+.gm-x{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line-hi);color:var(--ink);box-shadow:var(--plunk);flex:none}
+.gm-x:active{translate:3px 3px;box-shadow:none}
+.gm-lvl{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:12px;border:1px dashed var(--line-hi);margin-bottom:16px}
+.gm-lvl .lv{width:40px;height:40px;display:grid;place-items:center;background:var(--teal);color:var(--on-teal);font:800 18px var(--sans)}
+.gm-lvl b{font:800 13px var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--ink)}
+.gm-lvl small{display:block;color:var(--label);font-size:12px;margin:4px 0 8px}
+.gm-q{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.gm-q li{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);color:var(--soft);font-size:13px;line-height:1.35}
+.gm-q li .ck{width:16px;height:16px;border:1.5px solid var(--line-hi);margin-top:1px;display:grid;place-items:center;font-size:11px;color:var(--on-teal)}
+.gm-q li strong{display:block;color:var(--ink);font-weight:800;font-size:13px}
+.gm-q li em{font-style:normal;font:800 10px var(--sans);letter-spacing:.1em;color:var(--label);white-space:nowrap;margin-top:2px}
+.gm-q li.done{border-color:var(--line-hi)}
+.gm-q li.done .ck{background:var(--teal);border-color:var(--teal)}
+.gm-q li.done em{color:var(--teal)}
+.gm-q li.secret:not(.done) strong{letter-spacing:.2em}
+.gm-q .sub{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.gm-q .sub span{font:800 9px var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:3px 6px;border:1px solid var(--line);color:var(--label)}
+.gm-q .sub span.on{border-color:var(--teal);color:var(--ink)}
+.gm-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}
+.gm-foot small{color:var(--label);font-size:11px}
+.gm-reset{all:unset;cursor:pointer;font:800 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--label);border-bottom:1px dashed var(--line-hi)}
+.gm-reset:hover{color:var(--ink)}
+
+.gm-win{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s}
+.gm-win.open{opacity:1;pointer-events:auto}
+.gm-win .gm-panel{text-align:left}
+.gm-win h2{font-size:32px}
+.gm-win .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.gm-win .acts a,.gm-win .acts button{all:unset;cursor:pointer;font:800 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:12px 16px;transition:translate .12s,box-shadow .12s}
+.gm-win .acts .pri{background:var(--teal);color:var(--on-teal);box-shadow:var(--plunk-acc)}
+.gm-win .acts .sec{background:var(--card);color:var(--ink);border:1px solid var(--line-hi);box-shadow:var(--plunk)}
+.gm-win .acts a:active,.gm-win .acts button:active{translate:3px 3px;box-shadow:none}
+
+.gm-confetti{position:fixed;inset:0;z-index:95;pointer-events:none}
+@media (max-width:640px){
+  .gm-hud{top:auto;bottom:12px;right:12px;padding:7px 10px 7px 8px}
+  .gm-hud .tx{min-width:92px}
+  .gm-toasts{left:12px;right:12px;bottom:70px}
+}
+@media (prefers-reduced-motion:reduce){.gm-toast,.gm-bar span,.gm-panel{transition:none}.gm-hud.bump{animation:none}}
+</style>
+
+<button class="gm-hud" id="gmHud" aria-haspopup="dialog" aria-label="Open quest log">
+  <span class="lv" id="gmLv">1</span>
+  <span class="tx"><b><span id="gmTitle">Visitor</span><i id="gmXp">0 XP</i></b><span class="gm-bar"><span id="gmBar"></span></span></span>
+  <span class="dot"></span>
+</button>
+<div class="gm-toasts" id="gmToasts" aria-live="polite"></div>
+<div class="gm-log" id="gmLog" role="dialog" aria-modal="true" aria-labelledby="gmLogH">
+  <div class="gm-panel">
+    <header><div><h2 id="gmLogH">Quest log</h2><p>Explore the portfolio to level up. Press <kbd>Q</kbd> to open this anytime.</p></div><button class="gm-x" id="gmClose" aria-label="Close">✕</button></header>
+    <div class="gm-lvl"><span class="lv" id="gmLv2">1</span><div><b id="gmTitle2">Visitor</b><small id="gmNext">0 / 80 XP to Explorer</small><div class="gm-bar"><span id="gmBar2"></span></div></div></div>
+    <ul class="gm-q" id="gmQuests"></ul>
+    <div class="gm-foot"><small id="gmCount">0 of 0 quests</small><button class="gm-reset" id="gmReset">Reset progress</button></div>
+  </div>
+</div>
+<div class="gm-win" id="gmWin" role="dialog" aria-modal="true" aria-labelledby="gmWinH">
+  <div class="gm-panel">
+    <header><div><h2 id="gmWinH">You've seen it all.</h2><p>Max level reached: <b>Insider</b>. You know my work better than most interviewers do, so let's skip straight to the good part.</p></div><button class="gm-x" id="gmWinX" aria-label="Close">✕</button></header>
+    <p style="color:var(--soft);font-size:14px;line-height:1.55;margin:0">I'm looking for product design roles where I can design, animate and build. If that sounds like your team, I'd love to talk.</p>
+    <div class="acts"><button class="pri" id="gmWinMail">Copy my email</button><a class="sec" href="https://drive.google.com/drive/folders/13FHfsLuZHAQCZw5OtWuA8qMJD1X5Pd3E" target="_blank" rel="noopener">Open resume</a></div>
+  </div>
+</div>
+<canvas class="gm-confetti" id="gmConfetti" aria-hidden="true"></canvas>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const Q=[
+  {id:'arrive',t:'Press start',d:'Land on the portfolio.',xp:10},
+  {id:'explore',t:'Map explorer',d:'Open all five sections.',xp:100,sub:['work','playground','motion','experience','toolkit'],subLabel:{work:'Work',playground:'Playground',motion:'Motion',experience:'Experience',toolkit:'Toolkit'}},
+  {id:'shortcut',t:'Speedrunner',d:'Open a section with its keyboard key (W, G, M, E or T).',xp:30},
+  {id:'cases',t:'Case cracker',d:'Read any two case studies.',xp:120,need:2,sub:['bloq','spotify','tripmates'],subLabel:{bloq:'Bloq',spotify:'Spotify',tripmates:'TripMates'}},
+  {id:'proto',t:'Hands on',d:'Try one of the interactive prototypes.',xp:50},
+  {id:'rive',t:'Poke the toys',d:'Play with an interactive Rive piece on the Motion page.',xp:30},
+  {id:'theme',t:'Day and night',d:'Flip the theme switch.',xp:20},
+  {id:'app',t:'Try before you hire',d:'Open one of my apps from Playground.',xp:40},
+  {id:'secret',t:'Secret level',d:'Hidden on the home page. Try clicking my face a few times, or double-clicking my name.',xp:100,secret:true}
+];
+const LEVELS=[[0,'Visitor'],[80,'Explorer'],[200,'Tinkerer'],[320,'Collaborator'],[440,'Insider']];
+const MAX=Q.reduce((a,q)=>a+q.xp,0);
+const KEY='gm_v1';
+let st={done:{},sub:{},seenWin:false};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.done)st=Object.assign(st,s)}catch(_){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(_){}};
+const xp=()=>Q.reduce((a,q)=>a+(st.done[q.id]?q.xp:0),0);
+const lvlOf=x=>{let i=0;LEVELS.forEach(([t],k)=>{if(x>=t)i=k});return i};
+
+function render(){
+  const x=xp(),i=lvlOf(x),[base,name]=LEVELS[i],next=LEVELS[i+1];
+  const pct=next?(x-base)/(next[0]-base)*100:100;
+  $('gmLv').textContent=$('gmLv2').textContent=i+1;
+  $('gmTitle').textContent=$('gmTitle2').textContent=name;
+  $('gmXp').textContent=x+' XP';
+  $('gmBar').style.width=$('gmBar2').style.width=pct+'%';
+  $('gmNext').textContent=next?`${x} / ${next[0]} XP to ${next[1]}`:`${x} XP · max level`;
+  const n=Q.filter(q=>st.done[q.id]).length;
+  $('gmCount').textContent=`${n} of ${Q.length} quests`;
+  $('gmQuests').innerHTML=Q.map(q=>{
+    const d=!!st.done[q.id],hide=q.secret&&!d;
+    const sub=q.sub?`<div class="sub">${q.sub.map(s=>`<span class="${(st.sub[q.id]||[]).includes(s)?'on':''}">${q.subLabel[s]}</span>`).join('')}</div>`:'';
+    return `<li class="${d?'done':''}${q.secret?' secret':''}"><span class="ck">${d?'✓':''}</span><div><strong>${hide?'? ? ?':q.t}</strong>${hide?q.d:q.d}${sub}</div><em>+${q.xp} XP</em></li>`}).join('');
+}
+
+const toasts=$('gmToasts');
+function toast(big,small){
+  const t=document.createElement('div');t.className='gm-toast';t.innerHTML=`<div><b>${big}</b><small>${small}</small></div>`;
+  while(toasts.children.length>=3)toasts.firstElementChild.remove();
+  toasts.appendChild(t);requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('in')));
+  setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),350)},3200);
+}
+function bump(){const h=$('gmHud');h.classList.remove('bump');void h.offsetWidth;h.classList.add('bump');h.classList.add('new')}
+
+function complete(id){
+  const q=Q.find(q=>q.id===id);if(!q||st.done[id])return;
+  const before=lvlOf(xp());st.done[id]=Date.now();save();
+  const after=lvlOf(xp());
+  try{window.track&&window.track('quest_completed',{quest:id,xp:xp(),level:LEVELS[after][1]})}catch(_){}
+  toast(`+${q.xp} XP · ${q.t}`,q.secret?'You found the secret level.':q.d.replace(/\.$/,''));
+  bump();render();
+  if(after>before)setTimeout(()=>{toast(`Level ${after+1}: ${LEVELS[after][1]}`,after===LEVELS.length-1?'Max level unlocked.':'Keep exploring.');confetti(after===LEVELS.length-1?160:70)},700);
+  if(after===LEVELS.length-1&&!st.seenWin)setTimeout(()=>{st.seenWin=true;save();openWin()},2200);
+}
+function progress(id,part){
+  const q=Q.find(q=>q.id===id);if(!q||st.done[id])return;
+  const arr=st.sub[id]=st.sub[id]||[];if(arr.includes(part))return;arr.push(part);save();
+  const need=q.need||q.sub.length;
+  if(arr.length>=need)complete(id);
+  else{toast(`${q.t} · ${arr.length}/${need}`,q.subLabel[part]+' found');render()}
+}
+
+/* quest log */
+const log=$('gmLog');let lastFocus=null;
+const openLog=()=>{lastFocus=document.activeElement;render();log.classList.add('open');$('gmHud').classList.remove('new');$('gmClose').focus()};
+const closeLog=()=>{log.classList.remove('open');lastFocus&&lastFocus.focus&&lastFocus.focus()};
+$('gmHud').addEventListener('click',openLog);
+$('gmClose').addEventListener('click',closeLog);
+log.addEventListener('click',e=>{if(e.target===log)closeLog()});
+$('gmReset').addEventListener('click',()=>{st={done:{},sub:{},seenWin:false};save();render();setTimeout(()=>complete('arrive'),300)});
+const win=$('gmWin');
+const openWin=()=>{log.classList.remove('open');win.classList.add('open');$('gmWinX').focus()};
+const closeWin=()=>win.classList.remove('open');
+$('gmWinX').addEventListener('click',closeWin);
+win.addEventListener('click',e=>{if(e.target===win)closeWin()});
+$('gmWinMail').addEventListener('click',()=>{navigator.clipboard?.writeText('devsinghal2301@gmail.com').then(()=>{$('gmWinMail').textContent='Copied!'}).catch(()=>{location.href='mailto:devsinghal2301@gmail.com'})});
+
+/* key handling: capture phase so Esc/Q don't also trigger the site's own shortcuts */
+addEventListener('keydown',e=>{
+  if(/input|textarea/i.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='Escape'&&(log.classList.contains('open')||win.classList.contains('open'))){e.preventDefault();e.stopImmediatePropagation();closeLog();closeWin();return}
+  if(log.classList.contains('open')||win.classList.contains('open')){if(e.key!=='Tab')e.stopImmediatePropagation();return}
+  if(e.key.toLowerCase()==='q'){e.preventDefault();e.stopImmediatePropagation();openLog();return}
+  const map={w:'work',g:'playground',m:'motion',e:'experience',t:'toolkit'};
+  if(map[e.key.toLowerCase()]&&!document.getElementById('home').hidden)complete('shortcut');
+},true);
+
+/* page visits */
+const onRoute=()=>{const h=location.hash.slice(1);
+  if(['work','playground','motion','experience','toolkit'].includes(h))progress('explore',h);
+  if(['bloq','spotify','tripmates'].includes(h))progress('cases',h)};
+addEventListener('hashchange',onRoute);
+
+/* clicks */
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a,button');
+  if(a){const href=a.getAttribute('href')||'';
+    if(a.id==='t-light'||a.id==='t-dark')complete('theme');
+    if(a.classList.contains('cta')&&a.closest('#playground'))complete('app');
+  }
+  if(e.target.closest('#rgrid canvas,#rgrid figure'))complete('rive');
+},true);
+document.addEventListener('pointerdown',e=>{if(e.target.closest('#rgrid canvas'))complete('rive')},true);
+
+/* prototypes: clicking into the iframe moves focus to it */
+addEventListener('blur',()=>setTimeout(()=>{const f=document.activeElement;if(f&&f.tagName==='IFRAME')complete('proto')},0));
+
+/* secret: click the avatar 3 times quickly, or double-click the name */
+const av=document.querySelector('.avatar');let taps=[];
+av&&av.addEventListener('click',()=>{const now=Date.now();taps=taps.filter(t=>now-t<1600);taps.push(now);
+  av.animate([{rotate:'0deg'},{rotate:(taps.length%2?'-':'')+'8deg'},{rotate:'0deg'}],{duration:220});
+  if(taps.length>=3){taps=[];complete('secret')}});
+const nm=document.querySelector('.hello b');
+nm&&nm.addEventListener('dblclick',()=>{getSelection()?.removeAllRanges();nm.animate([{letterSpacing:'0em'},{letterSpacing:'.04em'},{letterSpacing:'0em'}],{duration:300});complete('secret')});
+
+/* confetti */
+const cv=$('gmConfetti'),cx=cv.getContext('2d');let parts=[],raf=0;
+function confetti(n){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const acc=getComputedStyle(document.documentElement).getPropertyValue('--teal').trim()||'#E5FE40';
+  const cols=[acc,'#ffffff','#6A35FF','#EE4D37','#E5FE40'];
+  for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*13-4,s:4+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],life:0});
+  if(!raf)raf=requestAnimationFrame(step);
+}
+function step(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.life<140&&p.y<innerHeight+40);
+  for(const p of parts){p.life++;p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.globalAlpha=Math.max(0,1-p.life/140);cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);cx.restore()}
+  raf=parts.length?requestAnimationFrame(step):0;if(!raf)cx.clearRect(0,0,innerWidth,innerHeight);
+}
+
+if(matchMedia('(hover:none),(pointer:coarse)').matches){const pp=$('gmLog').querySelector('header p');if(pp)pp.textContent='Explore the portfolio to level up. Tap your level badge to open this anytime.'}
+render();onRoute();
+setTimeout(()=>complete('arrive'),1600);
+window.__gm={complete,state:()=>st,xp};
+})();
+</script>
+
 </body>
 </html>
