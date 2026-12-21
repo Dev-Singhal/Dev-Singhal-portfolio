@@ -890,6 +890,9 @@ footer a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
 </div>
 
 <style>
+.tag-new{display:inline-block;margin-left:8px;padding:3px 6px;background:var(--teal);color:var(--on-teal);font:800 9px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;vertical-align:middle;box-shadow:var(--plunk-acc)}
+</style>
+<style>
 /* responsive */
 .slv{cursor:zoom-in}
 .slv:fullscreen{background:#fff;border:0;border-radius:0;cursor:zoom-out}
@@ -998,7 +1001,7 @@ const showWork=i=>{wi=(i+scenes.length)%scenes.length;scenes.forEach((s,k)=>{s.c
 
 /* playground stack */
 const builds=[
- {n:'0001',k:'Desktop app',g:3,t:'Parrot',i:'parrot',u:'https://parrot-dictation.vercel.app/',s:'Hold a key, speak, and your words appear.',d:'Typing gets painful, especially in bed, so I built my own dictation tool. Hold Ctrl + `, speak in English or Hinglish, and the text appears wherever your cursor is. It runs fully offline on your own laptop, on Windows and Mac.'},
+ {n:'0001',k:'Desktop app',g:3,t:'Parrot',tag:'Latest',i:'parrot',u:'https://parrot-dictation.vercel.app/',s:'Hold a key, speak, and your words appear.',d:'Typing gets painful, especially in bed, so I built my own dictation tool. Hold Ctrl + `, speak in English or Hinglish, and the text appears wherever your cursor is. It runs fully offline on your own laptop, on Windows and Mac.'},
  {n:'0002',k:'Web app',g:0,t:'Plinth',i:'plinth',u:'https://dev-singhal.github.io/Plinth/',s:'Turn any SVG logo into 3D.',d:'A tool that lets you create a 3D version of any SVG icon or logo, with a wide variety of materials.'},
  {n:'0003',k:'Web app',g:0,t:'Beat Sequencer',i:'beat',u:'https://beat-sequencer-omega.vercel.app/',s:'My take on GarageBand’s beat sequencer.',d:'Remember GarageBand on iOS had a beat sequencer? I used to play with it as a child, making cool beats. This is my own version of that sequencer.'},
  {n:'0004',k:'Web app',g:0,t:'Splittify',i:'splittify',u:'https://dev-singhal.github.io/Splittify/',s:'Splitwise, but I built it.',d:'I got tired of watching ads on Splitwise (my go-to app), so I built my own version. Split your expenses without ads :)'},
@@ -1006,10 +1009,10 @@ const builds=[
  {n:'0006',k:'Web game',g:2,t:'No Net Tennis',i:'tennis',u:'https://dev-singhal.github.io/no-net-tennis/',s:'Tennis for Two, for when the Wi-Fi drops.',d:'Got the inspiration from CRED’s snake game. Built my own game to use as a substitute for the “No internet” page.'},
  {n:'0007',k:'Figma plugin',g:1,t:'Tokenly',i:'tokenly',u:'https://www.figma.com/community/plugin/1671298178388689486/tokenly',s:'A full design system, generated in Figma.',d:'Setting up a design system by hand takes days, so I built a plugin that generates one for you: color variables, typography, spacing and components, right inside Figma.'}];
 const stack=document.getElementById('stack');
-stack.innerHTML=builds.map(b=>`<div class="card"><div class="meta"><span>${b.k}</span><b>${b.n}</b></div><h3>${b.t}</h3><p>${b.s}</p></div>`).join('');
+stack.innerHTML=builds.map(b=>`<div class="card"><div class="meta"><span>${b.k}</span><b>${b.n}</b></div><h3>${b.t}${b.tag?`<span class="tag-new">${b.tag}</span>`:''}</h3><p>${b.s}</p></div>`).join('');
 const CTA={'Web app':'Open app','Figma plugin':'Get plugin','Web game':'Play game','Desktop app':'Get app'};
 const arrow='<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-document.getElementById('tickets').innerHTML=builds.map(b=>`<div class="tk pre"><div class="in"><div class="meta"><span>${b.k}</span><b>${b.n}</b></div><h3 class="pt"><img loading="lazy" decoding="async" src="icons/${b.i}.webp" width="28" height="28" alt="">${b.t}</h3><p>${b.d}</p></div><a class="cta" href="${b.u}" target="_blank" rel="noopener" aria-label="${CTA[b.k]}: ${b.t}">${CTA[b.k]}${arrow}</a></div>`).join('');
+document.getElementById('tickets').innerHTML=builds.map(b=>`<div class="tk pre"><div class="in"><div class="meta"><span>${b.k}</span><b>${b.n}</b></div><h3 class="pt"><img loading="lazy" decoding="async" src="icons/${b.i}.webp" width="28" height="28" alt="">${b.t}${b.tag?`<span class="tag-new">${b.tag}</span>`:''}</h3><p>${b.d}</p></div><a class="cta" href="${b.u}" target="_blank" rel="noopener" aria-label="${CTA[b.k]}: ${b.t}">${CTA[b.k]}${arrow}</a></div>`).join('');
 let cards=[...stack.children];
 const layout=()=>cards.forEach((c,i)=>{c.style.zIndex=20-i;c.style.transform=`translate(${i*5}px,${-i*5}px)`;c.style.opacity=i>3?0:1});
 layout();
