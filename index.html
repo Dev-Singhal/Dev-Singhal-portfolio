@@ -404,6 +404,8 @@ footer a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
 .mv h3{font:700 13px/1.35 var(--head);margin:0;letter-spacing:-.01em}
 .mv .meta{flex:none;display:inline;white-space:nowrap}
 .mv .meta b{color:var(--teal)}
+.mv .credit{margin:0;padding:0 4px 4px;font:400 12px/1.4 var(--sans);color:var(--soft)}
+.mv .credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .mcol{display:grid;gap:40px}
 .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:620px}
 @media (max-width:480px){.rgrid{grid-template-columns:minmax(0,1fr)}}
@@ -1047,13 +1049,13 @@ if(VIEWS[location.hash.slice(1)]){root.classList.remove('booting');render()}
 
 /* motion page */
 const MOTION=[
- ['nike','Nike shoe animation',1080,1350,'7s'],
+ ['nike','Nike shoe animation',864,1080,'21s',1,'3D shoe: <a href="https://sketchfab.com/IanAbenaitwe" target="_blank" rel="noopener">IanAbenaitwe</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>'],
  ['band','Trying 4D layers in After Effects',1080,1080,'5s'],
  ['cred','What if CRED launched a credit card?',1920,1080,'30s',1],
  ['afterhours','The Weeknd concert opening visual',720,1280,'12s'],
  ['glitch','Writing my name with motion effects',1920,1080,'4s'],
  ['word','Giving smooth motion to the word',1920,1080,'5s']];
-document.getElementById('reel2').innerHTML=MOTION.map(([f,t,w,hh,d,snd],i)=>`<figure class="mv pre"${snd?' data-sound':''}>${snd?'<span class="snd"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.5 6a8.4 8.4 0 0 1 0 12"/></svg>Sound</span>':''}<video muted loop playsinline preload="none" width="${w}" height="${hh}" data-poster="motion/${f}.webp" data-src="motion/${f}.mp4" aria-label="${t}"></video><figcaption class="cap"><h3>${t}</h3><span class="meta"><b>${String(i+1).padStart(4,'0')}</b> · ${d}</span></figcaption></figure>`).join('');
+document.getElementById('reel2').innerHTML=MOTION.map(([f,t,w,hh,d,snd,cr],i)=>`<figure class="mv pre"${snd?' data-sound':''}>${snd?'<span class="snd"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.5 6a8.4 8.4 0 0 1 0 12"/></svg>Sound</span>':''}<video muted loop playsinline preload="none" width="${w}" height="${hh}" data-poster="motion/${f}.webp" data-src="motion/${f}.mp4" aria-label="${t}"></video><figcaption class="cap"><h3>${t}</h3><span class="meta"><b>${String(i+1).padStart(4,'0')}</b> · ${d}</span></figcaption>${cr?`<p class="credit">${cr}</p>`:''}</figure>`).join('');
 /* blender: loops then stills */
 const B3D=[['jordan','Air Jordan',1920,1080,'6s',1],['donut','Donut',1080,1440,'8s',1],['buoy','Sea storm buoy',1920,1080,'13s',1],['factory','Factory',1920,1080,'3s',1],['minecraft','Minecraft fall',1920,1080,'4s',1],
  ['coffee','Coffee shop at night',1600,1200,'still',0],['room','Isometric living room',1080,1080,'still',0],['pokeball','Pokéball',1600,1200,'still',0],['glass','Glass of water',1600,1200,'still',0],['wine','Wine and grapes',1920,1080,'still',0]];
@@ -1449,7 +1451,7 @@ const boot=()=>{
 .lb-btn{all:unset;cursor:pointer;display:grid;place-items:center;width:40px;height:40px;background:#161616;color:#fff;border:1px solid rgba(255,255,255,.22);box-shadow:1px 1px 0 #4d4d4d,2px 2px 0 #4d4d4d,3px 3px 0 #4d4d4d;font:700 16px var(--sans);flex:none;transition:translate .12s,box-shadow .12s}
 .lb-btn:active{translate:3px 3px;box-shadow:none}
 .lb-btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-.lb-stage{position:relative;display:grid;place-items:center;min-height:0;padding:0 72px}
+.lb-stage{position:relative;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;min-height:0;padding:0 72px}
 .lb-stage video,.lb-stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5);scale:.96;transition:scale .25s cubic-bezier(.2,.8,.2,1)}
 .lb.open .lb-stage video,.lb.open .lb-stage img{scale:1}
 .lb-prev,.lb-next{position:absolute;top:50%;translate:0 -50%}
@@ -1493,6 +1495,7 @@ function close(){
   back&&back.focus&&back.focus();
 }
 document.addEventListener('click',e=>{
+  if(e.target.closest('.credit a'))return;
   const fig=e.target.closest('#reel2 figure.mv,#reel3 figure.mv');
   if(!fig||!fig.querySelector('video,img')||lb.classList.contains('open'))return;
   e.preventDefault();open(fig);
