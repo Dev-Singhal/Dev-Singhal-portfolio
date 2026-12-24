@@ -398,6 +398,8 @@ footer a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
 .mv:hover{border-color:var(--line-hi)}
 .mv img{display:block;width:100%;height:auto;border-radius:2px}
 .mv video{display:block;width:100%;height:auto;border-radius:2px;background:#000}
+.mv{position:relative}
+.mv .snd{position:absolute;top:14px;right:14px;z-index:1;display:flex;align-items:center;gap:5px;padding:4px 7px;background:rgba(8,8,8,.78);color:#fff;font:800 9px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;pointer-events:none}
 .mv .cap{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 4px 4px}
 .mv h3{font:700 13px/1.35 var(--head);margin:0;letter-spacing:-.01em}
 .mv .meta{flex:none;display:inline;white-space:nowrap}
@@ -1047,11 +1049,11 @@ if(VIEWS[location.hash.slice(1)]){root.classList.remove('booting');render()}
 const MOTION=[
  ['nike','Nike shoe animation',1080,1350,'7s'],
  ['band','Trying 4D layers in After Effects',1080,1080,'5s'],
- ['cred','What if CRED launched a credit card?',1920,1080,'30s'],
+ ['cred','What if CRED launched a credit card?',1920,1080,'30s',1],
  ['afterhours','The Weeknd concert opening visual',720,1280,'12s'],
  ['glitch','Writing my name with motion effects',1920,1080,'4s'],
  ['word','Giving smooth motion to the word',1920,1080,'5s']];
-document.getElementById('reel2').innerHTML=MOTION.map(([f,t,w,hh,d],i)=>`<figure class="mv pre"><video muted loop playsinline preload="none" width="${w}" height="${hh}" data-poster="motion/${f}.webp" data-src="motion/${f}.mp4" aria-label="${t}"></video><figcaption class="cap"><h3>${t}</h3><span class="meta"><b>${String(i+1).padStart(4,'0')}</b> · ${d}</span></figcaption></figure>`).join('');
+document.getElementById('reel2').innerHTML=MOTION.map(([f,t,w,hh,d,snd],i)=>`<figure class="mv pre"${snd?' data-sound':''}>${snd?'<span class="snd"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.5 6a8.4 8.4 0 0 1 0 12"/></svg>Sound</span>':''}<video muted loop playsinline preload="none" width="${w}" height="${hh}" data-poster="motion/${f}.webp" data-src="motion/${f}.mp4" aria-label="${t}"></video><figcaption class="cap"><h3>${t}</h3><span class="meta"><b>${String(i+1).padStart(4,'0')}</b> · ${d}</span></figcaption></figure>`).join('');
 /* blender: loops then stills */
 const B3D=[['jordan','Air Jordan',1920,1080,'6s',1],['donut','Donut',1080,1440,'8s',1],['buoy','Sea storm buoy',1920,1080,'13s',1],['factory','Factory',1920,1080,'3s',1],['minecraft','Minecraft fall',1920,1080,'4s',1],
  ['coffee','Coffee shop at night',1600,1200,'still',0],['room','Isometric living room',1080,1080,'still',0],['pokeball','Pokéball',1600,1200,'still',0],['glass','Glass of water',1600,1200,'still',0],['wine','Wine and grapes',1920,1080,'still',0]];
@@ -1472,9 +1474,9 @@ function show(i){
   const src=fig.querySelector('video,img');const isV=src.tagName==='VIDEO';
   S.querySelectorAll('video,img').forEach(n=>n.remove());
   let el;
-  if(isV){el=document.createElement('video');el.src=src.currentSrc||src.getAttribute('src')||src.dataset.src;el.poster=src.poster||src.dataset.poster||'';el.muted=true;el.loop=true;el.playsInline=true;el.autoplay=true;el.controls=true;el.setAttribute('aria-label',src.getAttribute('aria-label')||'')}
+  if(isV){el=document.createElement('video');el.src=src.currentSrc||src.getAttribute('src')||src.dataset.src;el.poster=src.poster||src.dataset.poster||'';el.muted=!('sound' in fig.dataset);el.loop=true;el.playsInline=true;el.autoplay=true;el.controls=true;el.setAttribute('aria-label',src.getAttribute('aria-label')||'')}
   else{el=document.createElement('img');el.src=src.currentSrc||src.src;el.alt=src.alt||''}
-  S.insertBefore(el,S.firstChild);if(isV)el.play().catch(()=>{});
+  S.insertBefore(el,S.firstChild);if(isV)el.play().catch(()=>{if(!el.muted){el.muted=true;el.play().catch(()=>{})}});
   T.textContent=fig.querySelector('h3')?.textContent||'';
   M.textContent=(fig.querySelector('.meta')?.textContent||'').trim();
   F.textContent=`${idx+1} / ${list.length}`+(list.length>1?' · use ← → to browse':'');
