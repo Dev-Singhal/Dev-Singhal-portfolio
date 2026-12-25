@@ -29,9 +29,9 @@ const MAKE = {
 talk(host) {
   const [S, $, $$] = root(host, `
 .stage{background:#0e110f;color:#eef3ee;font:500 16px/1.5 Manrope,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:clamp(16px,3.4vw,28px) 20px 22px}
-.note{width:100%;max-width:520px;height:172px;background:#1c231e;border:1px solid #2f3831;border-radius:14px;padding:14px 18px}
+.note{width:100%;max-width:520px;height:172px;overflow:hidden;background:#1c231e;border:1px solid #2f3831;border-radius:14px;padding:14px 18px}
 .note small{display:block;font-size:13px;color:#9fab9f;padding-bottom:9px;border-bottom:1px solid #2f3831;margin-bottom:11px}
-.note p{font-size:18px;line-height:1.5}.note p span{display:inline-block}.note p span+.caret{margin-left:.25em}
+.note p{font-size:16px;line-height:1.45}.note p span{display:inline-block}.note p span+.caret{margin-left:.25em}
 .caret{display:inline-block;width:2px;height:1.05em;background:#8be04e;vertical-align:-.15em;animation:bl 1.1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
 .pw{flex:1;min-height:64px;display:grid;place-items:center}
 .pill{height:9px;width:44px;border-radius:99px;background:#050705;border:1px solid #66756a;overflow:hidden;display:flex;align-items:center;justify-content:center;opacity:.8;transition:width .52s cubic-bezier(.34,1.56,.64,1),height .52s cubic-bezier(.34,1.56,.64,1),opacity .3s}
@@ -47,7 +47,7 @@ talk(host) {
 `<div class="note"><small>Message to Aarav</small><p id="words" aria-live="polite"></p></div>
 <div class="pw"><div class="pill" id="pill"><div class="w"><span id="mac"></span><canvas id="wv" width="264" height="56"></canvas></div><div class="d"><i><svg viewBox="0 0 12 12"><path d="M2 6.5l2.6 2.5L10 3.5"/></svg></i>Pasted</div><div class="m">Hold it a little longer</div></div></div>
 <button id="talk">Hold to talk</button>`);
-  const LINES = [['Kal subah 10 baje call karte hain.', 'Deck main bhej dunga.', 'Aur chai meri taraf se.'], ['The new flow looks great.', 'Can we test it on Monday?', 'I will bring five users.'], ['Bhai, train late hai.', 'Tum log shuru karo.', 'Mere liye ek dosa bacha lena.']];
+  const LINES = [['Kal call karein?', 'Deck bhej dunga.'], ['Flow looks great.', 'Test it Monday?'], ['Train late hai.', 'Ek dosa bacha lena!']];
   const pill = $('#pill'), talk = $('#talk'), W = $('#words'), cv = $('#wv'), cx = cv.getContext('2d'), NB = 24, hist = Array(NB).fill(.06);
   let mode = 'idle', t0 = 0, line = 0, lvl = 0, push = 0, tm = 0, busy = false, mac = null, raf = 0;
   script(here + 'lottie_light.min.js').then(() => script(here + 'parrot-anim.js')).then(() => { mac = lottie.loadAnimation({ container: $('#mac'), renderer: 'svg', loop: true, autoplay: false, animationData: PARROT_ANIM, rendererSettings: { viewBoxSize: '150 262 910 570', preserveAspectRatio: 'xMidYMid meet' } }); if (mode === 'listening') mac.goToAndPlay(0, true) }).catch(() => $('#mac').remove());
