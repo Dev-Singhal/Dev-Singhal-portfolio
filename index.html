@@ -416,6 +416,18 @@ footer a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
 .rv .cap{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 4px 4px}
 .rv h3{font:700 13px/1.35 var(--head);margin:0}
 .rv .hint{font:400 11px var(--mono);color:var(--teal);white-space:nowrap}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+.mi{margin:0}.mi.big{grid-column:1/-1}
+.mi .st{height:400px;background:var(--mb);overflow:hidden}
+html.cc .mi .st{--cur:none}
+.mi .credit{margin:0;padding:0 4px 4px;font:400 13px/1.5 var(--sans);color:var(--soft)}
+.mi .credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.mi .cap{align-items:center;padding-top:8px}
+.mi [data-watch]{flex:none;display:flex;align-items:center;gap:6px;min-height:32px;margin:0;padding:0 10px;background:var(--card);border:1px solid var(--line-hi);color:var(--ink);font:700 12px/1 var(--sans);box-shadow:var(--plunk);cursor:pointer;transition:translate .12s ease-in-out,box-shadow .12s ease-in-out}
+.mi [data-watch]:active{translate:3px 3px;box-shadow:none}
+.mi [data-watch]:disabled{color:var(--soft);cursor:default}
+.mi [data-watch] svg{color:var(--teal)}
 .rv .ld{position:absolute;left:8px;right:8px;top:8px;aspect-ratio:1;display:grid;place-items:center;font:400 11px var(--mono);color:var(--label);pointer-events:none;transition:opacity .3s}
 </style>
 <div class="page" id="motionpage" hidden>
@@ -423,12 +435,16 @@ footer a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
     <button class="back" data-back><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button>
     <div class="mini" aria-hidden="true" style="display:grid;place-items:center"><b>Motion</b><svg width="26" height="26" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="var(--teal)"/></svg></div>
     <h1><span>[M]</span>Motion design</h1>
-    <p>Concept films for brands like Google Pay, Spotify, Nike and CRED, plus interactive pieces built in Rive that you can hover, click and play with. There's also a corner of 3D work: loops and stills rendered in Blender.</p>
+    <p>Concept films for brands like Google Pay, Spotify, Nike and CRED, micro-interactions from my own products, and pieces built in Rive that you can hover, click and play with. There's also a corner of 3D work: loops and stills rendered in Blender.</p>
   </aside>
   <div class="mcol">
     <section class="sec" aria-label="Motion graphics">
       <div class="sh">Motion Graphics (click for overlay)</div>
       <div class="reel2" id="reel2"></div>
+    </section>
+    <section class="sec" aria-label="Micro-interactions">
+      <div class="sh">Micro-interactions · live in my products</div>
+      <div class="mgrid" id="mgrid"></div>
     </section>
     <section class="sec" aria-label="Interactive Rive work">
       <div class="sh">Interactive · made in Rive · Best for desktop</div>
@@ -1067,6 +1083,13 @@ document.getElementById('reel3').innerHTML=B3D.map(([f,t,w,hh,d,v],i)=>`<figure 
  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200px 0px'});
  vids.forEach(v=>io.observe(v));
 }
+
+/* micro-interactions: working pieces, loaded when scrolled near */
+const MICRO=[['talk','Hold to talk','#0e110f','Hold the button and let go. The sound wave turns into your words. From <a href="https://parrot-dictation.vercel.app/" target="_blank" rel="noopener">Parrot</a>, my dictation app. The voice here is simulated.',1],
+ ['split','Drag to split the bill','#0b0b0d','A bigger share is a bigger block. From <a href="https://dev-singhal.github.io/Splittify/" target="_blank" rel="noopener">Splittify</a>.'],
+ ['settle','Slide to settle','#ff5470','Let go early and the debt springs back. From <a href="https://dev-singhal.github.io/Splittify/" target="_blank" rel="noopener">Splittify</a>.']];
+document.getElementById('mgrid').innerHTML=MICRO.map(([k,t,c,d,big])=>`<figure class="rv mi pre${big?' big':''}"><div class="st" data-mi="${k}" style="--mb:${c}"></div><figcaption><div class="cap"><h3>${t}</h3><button data-watch hidden aria-label="Watch ${t}"><svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9z" fill="currentColor"/></svg><span>Watch</span></button></div><p class="credit">${d}</p></figcaption></figure>`).join('');
+{const g=document.getElementById('mgrid'),o=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;o.disconnect();const s=document.createElement('script');s.src='micro/micro.js';document.head.append(s)},{rootMargin:'500px 0px'});o.observe(g)}
 
 /* rive pieces: runtime + files shipped with the page, loaded when scrolled into view */
 const RIVE=[['cubes','Hover me!','hover','State Machine 1'],['choice','Choose your avatar','click','Main'],['tom','Play with Tom','click + hover','State Machine 1'],['rating','Rate me :)','click a star','State Machine 1']];
