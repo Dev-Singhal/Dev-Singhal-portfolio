@@ -418,11 +418,11 @@ footer a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
 .rv .hint{font:400 11px var(--mono);color:var(--teal);white-space:nowrap}
 .mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media (max-width:640px){.mgrid{grid-template-columns:minmax(0,1fr)}}
-.mi{margin:0}.mi.big{grid-column:1/-1}
+.mi{margin:0}
 .mi .st{height:400px;background:var(--mb);overflow:hidden}
 html.cc .mi .st{--cur:none}
 .mi .credit{margin:0;padding:0 4px 4px;font:400 13px/1.5 var(--sans);color:var(--soft)}
-.mi .credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.mi .credit a{color:light-dark(#15803d,#5fd38a);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .mi .cap{align-items:center;padding-top:8px}
 .mi [data-watch]{flex:none;display:flex;align-items:center;gap:6px;min-height:32px;margin:0;padding:0 10px;background:var(--card);border:1px solid var(--line-hi);color:var(--ink);font:700 12px/1 var(--sans);box-shadow:var(--plunk);cursor:pointer;transition:translate .12s ease-in-out,box-shadow .12s ease-in-out}
 .mi [data-watch]:active{translate:3px 3px;box-shadow:none}
@@ -1075,8 +1075,8 @@ const MOTION=[
  ['afterhours','The Weeknd concert opening visual',1280,720,'27s',1,'Walk data: <a href="http://mocap.cs.cmu.edu" target="_blank" rel="noopener">Carnegie Mellon mocap</a>']];
 document.getElementById('reel2').innerHTML=MOTION.map(([f,t,w,hh,d,snd,cr],i)=>`<figure class="mv pre"${snd?' data-sound':''}>${snd?'<span class="snd"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.5 6a8.4 8.4 0 0 1 0 12"/></svg>Sound</span>':''}<video muted loop playsinline preload="none" width="${w}" height="${hh}" data-poster="motion/${f}.webp" data-src="motion/${f}.mp4" aria-label="${t}"></video><figcaption class="cap"><h3>${t}</h3><span class="meta"><b>${String(i+1).padStart(4,'0')}</b> · ${d}</span></figcaption>${cr?`<p class="credit">${cr}</p>`:''}</figure>`).join('');
 /* blender: loops then stills */
-const B3D=[['jordan','Air Jordan',1920,1080,'6s',1],['donut','Donut',1080,1440,'8s',1],['buoy','Sea storm buoy',1920,1080,'13s',1],['factory','Factory',1920,1080,'3s',1],['minecraft','Minecraft fall',1920,1080,'4s',1],
- ['coffee','Coffee shop at night',1600,1200,'still',0],['room','Isometric living room',1080,1080,'still',0],['pokeball','Pokéball',1600,1200,'still',0],['glass','Glass of water',1600,1200,'still',0],['wine','Wine and grapes',1920,1080,'still',0]];
+const B3D=[['buoy','Sea storm buoy',1920,1080,'13s',1],['factory','Factory',1920,1080,'3s',1],['minecraft','Minecraft fall',1920,1080,'4s',1],
+ ['coffee','Coffee shop at night',1600,1200,'still',0],['room','Isometric living room',1080,1080,'still',0]];
 document.getElementById('reel3').innerHTML=B3D.map(([f,t,w,hh,d,v],i)=>`<figure class="mv pre">${v?`<video muted loop playsinline preload="none" width="${w}" height="${hh}" data-poster="blender/${f}.webp" data-src="blender/${f}.mp4" aria-label="${t}"></video>`:`<img loading="lazy" decoding="async" src="blender/${f}.webp" width="${w}" height="${hh}" alt="${t}, rendered in Blender" loading="lazy">`}<figcaption class="cap"><h3>${t}</h3><span class="meta"><b>${String(i+1).padStart(4,'0')}</b> · ${d}</span></figcaption></figure>`).join('');
 {
  const vids=[...document.querySelectorAll('.mv video')];
@@ -1085,10 +1085,10 @@ document.getElementById('reel3').innerHTML=B3D.map(([f,t,w,hh,d,v],i)=>`<figure 
 }
 
 /* micro-interactions: working pieces, loaded when scrolled near */
-const MICRO=[['talk','Hold to talk','#0e110f','Hold the button and let go. The sound wave turns into your words. From <a href="https://parrot-dictation.vercel.app/" target="_blank" rel="noopener">Parrot</a>, my dictation app. The voice here is simulated.',1],
+const MICRO=[['talk','Hold to talk','#0e110f','Let go and the wave becomes your words. From <a href="https://parrot-dictation.vercel.app/" target="_blank" rel="noopener">Parrot</a>. The voice is simulated.'],
  ['split','Drag to split the bill','#0b0b0d','A bigger share is a bigger block. From <a href="https://dev-singhal.github.io/Splittify/" target="_blank" rel="noopener">Splittify</a>.'],
  ['settle','Slide to settle','#ff5470','Let go early and the debt springs back. From <a href="https://dev-singhal.github.io/Splittify/" target="_blank" rel="noopener">Splittify</a>.']];
-document.getElementById('mgrid').innerHTML=MICRO.map(([k,t,c,d,big])=>`<figure class="rv mi pre${big?' big':''}"><div class="st" data-mi="${k}" style="--mb:${c}"></div><figcaption><div class="cap"><h3>${t}</h3><button data-watch hidden aria-label="Watch ${t}"><svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9z" fill="currentColor"/></svg><span>Watch</span></button></div><p class="credit">${d}</p></figcaption></figure>`).join('');
+document.getElementById('mgrid').innerHTML=MICRO.map(([k,t,c,d])=>`<figure class="rv mi pre"><div class="st" data-mi="${k}" style="--mb:${c}"></div><figcaption><div class="cap"><h3>${t}</h3><button data-watch hidden aria-label="Watch ${t}"><svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9z" fill="currentColor"/></svg><span>Watch</span></button></div><p class="credit">${d}</p></figcaption></figure>`).join('');
 {const g=document.getElementById('mgrid'),o=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;o.disconnect();const s=document.createElement('script');s.src='micro/micro.js';document.head.append(s)},{rootMargin:'500px 0px'});o.observe(g)}
 
 /* rive pieces: runtime + files shipped with the page, loaded when scrolled into view */
