@@ -1,4 +1,4 @@
-/* Three micro-interactions from my own products, rebuilt to play with on the Motion page.
+/* Four micro-interactions from my own products, rebuilt to play with on the Motion page.
    Each lives in a shadow root, so the site's styles and theirs never touch. */
 (() => {
 const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -142,6 +142,47 @@ settle(host) {
   return { on: draw, off() {},
     async demo(sig) { if (paid) { reset(); await wait(800, sig) } await go(0, .45, 800, sig); pt = 0; pv = 0; spring(); await wait(850, sig); await go(0, 1, 1100, sig); finish(); await wait(2200, sig); reset(); await wait(700, sig) },
     stop() { if (hold) { hold = false; pt = 0; spring() } } };
+},
+
+/* ---------- TripMates: faces hop onto the place they pick ---------- */
+vote(host) {
+  const A = here + '../tmproto/assets/', PLACES = [['goa', 'Goa', 'goa'], ['ladakh', 'Ladakh', 'leh_ladakh'], ['udupi', 'Udupi', 'udupi']], WHO = ['you', 'sameer', 'agastya', 'jiya'];
+  const [, $, $$] = root(host, `
+.stage{background:#ffdfe7;color:#18181b;font:500 16px/1.4 Manrope,system-ui,sans-serif;padding:18px 12px 8px;display:flex;flex-direction:column}
+#t{font-size:20px;line-height:1.25;font-weight:800;text-align:center;letter-spacing:-.02em}#s{font-size:13px;line-height:20px;text-align:center;color:#6b3a48;min-height:20px;white-space:nowrap}
+.pl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:auto 0}
+.pl button{position:relative;background:#fff;border:2px solid #fff;border-radius:16px;padding:5px 5px 7px;text-align:center;font-weight:800;font-size:14px;color:inherit;transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .35s,filter .35s,border-color .25s}
+.ph{display:block;width:100%;aspect-ratio:8/7;object-fit:cover;border-radius:11px;margin-bottom:4px;pointer-events:none}
+.seats{display:flex;justify-content:center;height:28px;margin-top:4px}.seats .av+.av{margin-left:-12px}
+.pl .won{transform:scale(1.06);border-color:#f31260;z-index:1}.pl .lost{transform:scale(.9);opacity:.62;filter:saturate(.35)}
+.av{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid #fff;background:#fff;object-fit:cover;position:relative;z-index:4;pointer-events:none}
+.tray{display:flex;justify-content:center;align-items:center;gap:8px;height:42px}
+.th{animation:th .5s ease-in-out infinite alternate}@keyframes th{from{transform:translateY(2px) rotate(-5deg)}to{transform:translateY(-3px) rotate(5deg)}}`,
+`<p id="t">Where to next?</p><p id="s" aria-live="polite">Tap a place to vote</p>
+<div class="pl">${PLACES.map(([k, n, f]) => `<button data-k="${k}" aria-pressed="false"><img class="ph" src="${A}destinations/${f}.png" alt="">${n}<div class="seats"></div></button>`).join('')}</div>
+<div class="tray" aria-hidden="true">${WHO.map(w => `<img class="av" data-w="${w}" src="${A}${w === 'you' ? 'icons/li_user-circle-2.svg' : `tray/${w}.png`}" alt="">`).join('')}</div>`);
+  /* Goa is popular, Udupi can be talked into, Ladakh gets you outvoted */
+  const FRIENDS = { goa: { jiya: 'goa', agastya: 'udupi', sameer: 'goa' }, udupi: { jiya: 'goa', agastya: 'udupi', sameer: 'udupi' }, ladakh: { jiya: 'goa', agastya: 'goa', sameer: 'goa' } }, THINK = { jiya: 430, agastya: 640, sameer: 380 };
+  const btn = k => $(`[data-k=${k}]`), face = w => $(`[data-w=${w}]`), title = $('#t'), sub = $('#s'); let at = {}, round = 0;
+  function hop(w, k) { const el = face(w); el.classList.remove('th'); const a = el.getBoundingClientRect(), sib = $$('.av').filter(x => x !== el), was = sib.map(x => x.getBoundingClientRect().left);
+    (k ? btn(k).querySelector('.seats') : $('.tray')).append(el); at[w] = k; const b = el.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+    sib.forEach((x, i) => { const d = was[i] - x.getBoundingClientRect().left; if (Math.abs(d) > 1 && !x.classList.contains('th')) anim(x, [{ transform: `translateX(${d}px)` }, { transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.22,1,.36,1)' }) });
+    if (k) { btn(k).style.zIndex = 3; if (!RM) btn(k).animate([{ translate: '0 0' }, { translate: '0 7px' }, { translate: '0 0' }], { duration: 260, delay: 430, easing: 'ease-out' }) }
+    return anim(el, [{ transform: `translate(${dx}px,${dy}px) scale(1.1,.8)`, easing: 'cubic-bezier(.2,.7,.4,1)' }, { transform: `translate(${dx * .45}px,${Math.min(dy, 0) - 44 + dy * .1}px) scale(1.22)`, offset: .5, easing: 'cubic-bezier(.6,0,.9,.5)' }, { transform: 'scale(1.25,.72)', offset: .86 }, { transform: 'none' }], { duration: 520 }).finished.then(() => { if (k) btn(k).style.zIndex = '' }) }
+  const clear = () => $$('.pl button').forEach(b => { b.className = ''; b.setAttribute('aria-pressed', 'false') });
+  function reset() { round++; clear(); $$('.th').forEach(x => x.classList.remove('th')); WHO.forEach(w => { if (at[w]) hop(w, null) }); at = {}; title.textContent = 'Where to next?'; sub.textContent = 'Tap a place to vote' }
+  async function vote(k) { const r = ++round; clear(); btn(k).setAttribute('aria-pressed', 'true'); title.textContent = 'Votes are coming in'; sub.textContent = '';
+    if (at.you !== k) hop('you', k);
+    const mv = ['jiya', 'agastya', 'sameer'].filter(w => at[w] !== FRIENDS[k][w]);
+    mv.forEach((w, i) => { if (!at[w]) { face(w).style.animationDelay = -i * .17 + 's'; face(w).classList.add('th') } });
+    await wait(620); for (const w of mv) { if (r !== round) return; hop(w, FRIENDS[k][w]); await wait(THINK[w]) } await wait(260); if (r !== round) return;
+    const n = {}; Object.values(at).forEach(v => { if (v) n[v] = (n[v] || 0) + 1 }); const win = Object.keys(n).sort((a, b) => n[b] - n[a])[0];
+    PLACES.forEach(([q]) => btn(q).classList.add(q === win ? 'won' : 'lost'));
+    title.textContent = PLACES.find(q => q[0] === win)[1] + ' it is!'; sub.textContent = `${n[win]} of 4 votes. ` + (win === k ? 'Tap to switch' : 'You were outvoted');
+    anim(title, [{ transform: 'scale(.7)', opacity: 0 }, { transform: 'scale(1.08)', opacity: 1, offset: .6 }, { transform: 'none' }], { duration: 380 }) }
+  $$('.pl button').forEach(b => b.onclick = () => vote(b.dataset.k));
+  return { on() {}, off() {},
+    async demo(sig) { if (at.you) { reset(); await wait(700, sig) } vote('goa'); await wait(3400, sig) }, stop() {} };
 } };
 
 /* ---------- put them on the page ---------- */

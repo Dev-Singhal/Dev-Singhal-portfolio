@@ -416,9 +416,8 @@ footer a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
 .rv .cap{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 4px 4px}
 .rv h3{font:700 13px/1.35 var(--head);margin:0}
 .rv .hint{font:400 11px var(--mono);color:var(--teal);white-space:nowrap}
-.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media (max-width:1100px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:620px}
+@media (max-width:560px){.mgrid{grid-template-columns:minmax(0,1fr)}}
 .mi{margin:0}
 .mi .st{height:300px;background:var(--mb);overflow:hidden}
 html.cc .mi .st{--cur:none}
@@ -444,7 +443,7 @@ html.cc .mi .st{--cur:none}
       <div class="reel2" id="reel2"></div>
     </section>
     <section class="sec" aria-label="Micro-interactions">
-      <div class="sh">Micro-interactions · live in my products</div>
+      <div class="sh">Micro-interactions · from my products</div>
       <div class="mgrid" id="mgrid"></div>
     </section>
     <section class="sec" aria-label="Interactive Rive work">
@@ -1088,7 +1087,8 @@ document.getElementById('reel3').innerHTML=B3D.map(([f,t,w,hh,d,v],i)=>`<figure 
 /* micro-interactions: working pieces, loaded when scrolled near */
 const MICRO=[['talk','Hold to talk','#0e110f','Let go and the wave becomes your words. From <a href="https://parrot-dictation.vercel.app/" target="_blank" rel="noopener">Parrot</a>. The voice is simulated.'],
  ['split','Drag to split the bill','#0b0b0d','A bigger share is a bigger block. From <a href="https://dev-singhal.github.io/Splittify/" target="_blank" rel="noopener">Splittify</a>.'],
- ['settle','Slide to settle','#ff5470','Let go early and the debt springs back. From <a href="https://dev-singhal.github.io/Splittify/" target="_blank" rel="noopener">Splittify</a>.']];
+ ['settle','Slide to settle','#ff5470','Let go early and the debt springs back. From <a href="https://dev-singhal.github.io/Splittify/" target="_blank" rel="noopener">Splittify</a>.'],
+ ['vote','Tap to vote','#ffdfe7','Pick a place and watch your friends vote. From <a href="#tripmates">TripMates</a>, app design led by Sameer.']];
 document.getElementById('mgrid').innerHTML=MICRO.map(([k,t,c,d])=>`<figure class="rv mi pre"><div class="st" data-mi="${k}" style="--mb:${c}"></div><figcaption><div class="cap"><h3>${t}</h3><button data-watch hidden aria-label="Watch ${t}"><svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9z" fill="currentColor"/></svg><span>Watch</span></button></div><p class="credit">${d}</p></figcaption></figure>`).join('');
 {const g=document.getElementById('mgrid'),o=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;o.disconnect();const s=document.createElement('script');s.src='micro/micro.js';document.head.append(s)},{rootMargin:'500px 0px'});o.observe(g)}
 
