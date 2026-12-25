@@ -1459,13 +1459,15 @@ const boot=()=>{
 .lb-prev,.lb-next{position:absolute;top:50%;translate:0 -50%}
 .lb-prev{left:16px}.lb-next{right:16px}
 .lb-prev:active,.lb-next:active{translate:3px calc(-50% + 3px)}
+.lb-skip{position:absolute;top:50%;translate:-50% -50%;padding:10px 14px;background:rgba(8,8,8,.78);color:#fff;font:800 13px var(--sans);letter-spacing:.04em;pointer-events:none;opacity:0;transition:opacity .2s}
+.lb-skip.on{opacity:1;transition:none}
 .lb-foot{padding:12px 20px 18px;text-align:center;color:rgba(255,255,255,.5);font:800 10px var(--sans);letter-spacing:.12em;text-transform:uppercase}
 @media (max-width:640px){.lb-stage{padding:0 8px}.lb-prev,.lb-next{top:auto;bottom:-56px;translate:none}.lb-prev{left:20px}.lb-next{right:20px}.lb-prev:active,.lb-next:active{translate:3px 3px}.lb-foot{padding-bottom:70px}}
 @media (prefers-reduced-motion:reduce){.lb,.lb-stage video,.lb-stage img{transition:none}}
 </style>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbT" hidden>
   <div class="lb-top"><div><h3 id="lbT"></h3><span class="meta" id="lbM"></span></div><button class="lb-btn" id="lbX" aria-label="Close">✕</button></div>
-  <div class="lb-stage" id="lbS"><button class="lb-btn lb-prev" id="lbP" aria-label="Previous">‹</button><button class="lb-btn lb-next" id="lbN" aria-label="Next">›</button></div>
+  <div class="lb-stage" id="lbS"><button class="lb-btn lb-prev" id="lbP" aria-label="Previous">‹</button><button class="lb-btn lb-next" id="lbN" aria-label="Next">›</button><span class="lb-skip" id="lbK" aria-hidden="true"></span></div>
   <div class="lb-foot" id="lbF"></div>
 </div>
 <script>
@@ -1483,9 +1485,18 @@ function show(i){
   S.insertBefore(el,S.firstChild);if(isV)el.play().catch(()=>{if(!el.muted){el.muted=true;el.play().catch(()=>{})}});
   T.textContent=fig.querySelector('h3')?.textContent||'';
   M.textContent=(fig.querySelector('.meta')?.textContent||'').trim();
-  F.textContent=`${idx+1} / ${list.length}`+(list.length>1?' · use ← → to browse':'');
+  F.textContent=`${idx+1} / ${list.length}`+(isV?' · ← → skip 5s'+(list.length>1?' · shift + ← → switch':''):list.length>1?' · use ← → to browse':'');
   const multi=list.length>1;document.getElementById('lbP').hidden=!multi;document.getElementById('lbN').hidden=!multi;
   try{window.track&&window.track('media_opened',{title:T.textContent})}catch(_){}
+}
+/* arrows skip inside a video; stills have nothing to skip, so there they browse */
+const K=document.getElementById('lbK');let kt=0;
+function arrow(dir,switchClip){
+  const v=S.querySelector('video');
+  if(!v||switchClip){if(list.length>1)show(idx+dir);return}
+  if(!v.duration)return;
+  v.currentTime=Math.min(Math.max(0,v.currentTime+5*dir),Math.max(0,v.duration-.1));
+  K.textContent=dir>0?'+5s':'−5s';const r=v.getBoundingClientRect();K.style.left=r.left-S.getBoundingClientRect().left+r.width*(dir>0?.82:.18)+'px';K.classList.add('on');clearTimeout(kt);kt=setTimeout(()=>K.classList.remove('on'),450);
 }
 function open(fig){
   back=document.activeElement;list=items(fig);lb.hidden=false;document.documentElement.style.overflow='hidden';
@@ -1509,8 +1520,7 @@ lb.addEventListener('click',e=>{if(e.target===lb||e.target===S)close()});
 addEventListener('keydown',e=>{
   if(!lb.classList.contains('open'))return;
   if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();e.stopImmediatePropagation();close()}
-  else if(e.key==='ArrowLeft'){e.preventDefault();e.stopImmediatePropagation();show(idx-1)}
-  else if(e.key==='ArrowRight'){e.preventDefault();e.stopImmediatePropagation();show(idx+1)}
+  else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();e.stopImmediatePropagation();arrow(e.key==='ArrowRight'?1:-1,e.shiftKey)}
   else if(e.key==='Tab'){const f=[...lb.querySelectorAll('button:not([hidden]),video')];const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}
   else if(!/^(Shift|Control|Alt|Meta| )$/.test(e.key))e.stopImmediatePropagation();
 },true);
