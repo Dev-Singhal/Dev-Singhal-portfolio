@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Air Cursor prototype</title>
+<style>
+:root{--blue:#0091ff;--f:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;font:14px/1.5 var(--f);color:#f3f4f6;user-select:none;-webkit-user-select:none}
+#stage{position:fixed;inset:0;background:radial-gradient(80% 90% at 15% 0,#3d5a80,transparent),radial-gradient(70% 80% at 100% 100%,#6d4c7d,transparent),#1b2436}
+@media (hover:hover) and (pointer:fine){#stage,#stage *{cursor:none!important}}
+canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+#arrow{position:absolute;left:0;top:0;width:20px;height:24px;z-index:10;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.win{position:absolute;left:4%;top:84px;width:56%;bottom:150px;background:#fafafa;color:#1d1d1f;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.bar{flex:none;height:34px;background:#ececee;display:flex;align-items:center;gap:7px;padding:0 12px;font-size:12px;color:#6e6e73}
+.bar i{width:10px;height:10px;border-radius:50%;background:#c9c9cd}.bar span{margin-left:8px}
+#doc{flex:1;overflow:hidden;padding:22px 26px}
+#doc h1{font-size:22px;line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}
+#doc p{margin:0 0 12px;color:#48484a;max-width:56ch}
+#ans{display:inline-block;padding:9px 16px;border-radius:99px;background:#1d1d1f;color:#fff;font-weight:600;font-size:13px;margin:2px 0 14px;transition:background .2s}
+#ans.on{background:#1f8a4c}
+.icon{position:absolute;width:92px;text-align:center;font-size:12.5px;padding:8px 4px;border-radius:10px;touch-action:none}
+.icon svg{display:block;margin:0 auto 6px;width:52px;height:52px}
+#folder{right:9%;top:36%}#file{right:9%;top:96px}
+#folder.over{background:rgba(255,255,255,.16)}
+#file.held{opacity:.85;z-index:5}#file.in{opacity:0;transform:scale(.4);transition:opacity .25s,transform .25s}
+.pill{position:absolute;left:50%;top:16px;translate:-50% 0;height:52px;width:300px;border-radius:26px;display:flex;align-items:center;gap:10px;padding:0 14px 0 6px;z-index:6;background:rgba(40,40,42,.55);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 .5px rgba(255,255,255,.16),0 6px 18px rgba(0,0,0,.25)}
+.pill .c{flex:none;width:40px;height:40px;border-radius:50%;background:#0c1220;box-shadow:0 0 0 2px var(--blue)}
+.pill b{display:block;font-size:13px;line-height:17px}.pill small{display:block;font-size:11px;line-height:14px;color:rgba(255,255,255,.62)}
+#cam{position:absolute;left:4%;bottom:18px;width:180px;height:114px;border-radius:12px;background:#0c1220;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+#camt{position:absolute;left:calc(4% + 12px);bottom:24px;font-size:11px;color:rgba(255,255,255,.6);z-index:1}
+#tasks{position:absolute;left:calc(4% + 200px);right:4%;bottom:18px;height:114px;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#tasks li{display:flex;gap:10px;align-items:center;padding:0 14px;border-radius:12px;background:rgba(12,18,32,.55);font-size:13px;line-height:1.35}
+#tasks li::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45)}
+#tasks li.ok{color:rgba(255,255,255,.6)}#tasks li.ok::before{background:#30d158 url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M4.5 8.3l2.3 2.3 4.7-5" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>') center/16px;border-color:#30d158}
+#tasks b{font-weight:600}
+@media (max-width:620px){.win{left:12px;right:12px;width:auto;bottom:290px}#file{right:auto;left:16%;top:auto;bottom:182px}#folder{right:16%;top:auto;bottom:182px}#cam{left:12px;width:96px;height:150px}#camt{display:none}#tasks{left:120px;right:12px;height:150px;grid-template-columns:1fr;gap:6px}#tasks li{font-size:12px;padding:0 10px}#doc{padding:16px 18px}.pill{width:270px}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="pill"><canvas class="c" id="pc" width="80" height="80"></canvas><div><b id="pt">Ready</b><small id="ph">Point to move the cursor</small></div></div>
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>Physics notes</span></div>
+    <div id="doc"><h1>Newton's second law</h1>
+      <p>A 2 kg block is pushed with a force of 10 N on a frictionless surface. What is its acceleration?</p>
+      <div id="ans" data-act="ans">Show answer</div>
+      <p>Force, mass and acceleration are tied together: push harder and the block speeds up faster, make it heavier and it speeds up slower.</p>
+      <p>On a real table some of the push is spent on friction, so the block accelerates less than the formula alone suggests.</p>
+      <p>Double the force and the acceleration doubles. Double the mass and it halves.</p>
+      <p>The same idea explains why an empty shopping trolley is easy to start moving and a full one isn't, and why the full one is also harder to stop.</p>
+      <p>Try it with your own numbers: a 5 kg block, pushed with 20 N, speeds up by 4 metres per second every second.</p>
+      <p id="end">That's the end of the page. Scroll back up, or drag the notes into the folder.</p></div></div>
+  <div class="icon" id="folder"><svg viewBox="0 0 52 52"><path d="M5 14a4 4 0 0 1 4-4h11l5 5h18a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" fill="#5ab0ff"/><path d="M5 22h42v17a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" fill="#86c6ff"/></svg><span id="fn">Physics</span></div>
+  <div class="icon" id="file"><svg viewBox="0 0 52 52"><path d="M12 6h19l10 10v28a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z" fill="#fff"/><path d="M31 6l10 10H33a2 2 0 0 1-2-2z" fill="#c9d3e0"/><path d="M15 24h20M15 30h20M15 36h13" stroke="#9aa7b8" stroke-width="2"/></svg>notes.pdf</div>
+  <canvas id="cam"></canvas><span id="camt">What the camera sees</span>
+  <ul id="tasks"><li id="k-move"><span><b>Move</b> your mouse: the hand points</span></li><li id="k-click"><span><b>Click</b> Show answer: a thumb tap</span></li><li id="k-drag"><span><b>Drag</b> notes.pdf to the folder: two fingers</span></li><li id="k-scroll"><span><b>Scroll</b> the page: an open palm</span></li></ul>
+  <canvas id="fx"></canvas>
+  <svg id="arrow" viewBox="0 0 20 24"><path d="M2 2v17l4.6-4.2 3 6.6 3-1.4-3-6.4H16z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>
+</div>
+<script type="module">
+import { createEngine } from './gestures.js';
+import { Feedback } from './feedback.js';
+import { makeHand, jitter } from './sim-hand.js';
+import { hand, BONES, ACTIVE } from './hand.js';
+const $ = id => document.getElementById(id), stage = $('stage');
+const engine = createEngine(), fb = new Feedback($('fx')), box = engine.config.box;
+const touch = matchMedia('(hover:none),(pointer:coarse)').matches, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const W = () => stage.clientWidth, H = () => stage.clientHeight;
+const WORDS = { lost: ['Show your hand', 'Hold it up to the camera'], ready: ['Ready', 'Point to move the cursor'], pointing: ['Moving', 'Thumb clicks · two fingers drag'], tapping: ['Clicking', 'Lift your thumb to click'], dragging: ['Dragging', 'Lower a finger to drop'], palm: ['Open palm', 'Rest, then move up or down'], zooming: ['Zooming', ''] };
+
+/* the visitor's mouse (or the demo loop) drives a simulated hand */
+const m = { x: W() * .45, y: H() * .45 };
+let press = null, tapTicks = 0, wheel = null, relax = null, seed = 1, t = 0, user = false, idleAt = 0;
+const done = id => $('k-' + id).classList.add('ok');
+
+function pose(now) {
+  if (wheel && wheel.armed && now - wheel.last > 450 && Math.abs(wheel.want - wheel.off) < .004) { relax = { x: wheel.x, y: wheel.y + wheel.off, n: 6 }; wheel = null; }
+  if (wheel) return 'palm';
+  if (relax) return 'fist'; // close the hand before moving it back, or the page would follow
+  if (tapTicks > 0) return 'tap';
+  if (press && (press.moved || now - press.t > 170)) return 'two';
+  return 'point';
+}
+let cur = 'point';
+function tick() {
+  const now = performance.now();
+  if (document.hidden) return;
+  cur = pose(now);
+  let mx = box.x0 + m.x / W() * (box.x1 - box.x0), my = box.y0 + m.y / H() * (box.y1 - box.y0);
+  if (wheel) { wheel.y ??= Math.max(.42, Math.min(.58, my)); mx = wheel.x ??= mx; if (wheel.armed) { const d = wheel.want - wheel.off; wheel.off += Math.max(-.035, Math.min(.035, d)); } my = wheel.y + wheel.off; }
+  else if (relax) { mx = relax.x; my = relax.y; if (!--relax.n) relax = null; }
+  if (tapTicks > 0) tapTicks--;
+  const lm = jitter(makeHand({ pose: cur === 'tap' ? 'point' : cur, thumb: cur === 'tap' ? 'down' : 'up', cx: 1 - mx, cy: my }), .0012, seed++);
+  t += 45;
+  act(engine.update([lm], t, 16 / 9), now);
+  drawCam(1 - (1 - mx), my);
+}
+
+/* what the engine reports happens to this little desktop */
+let held = null, wasPointing = 0;
+const ax = { x: .45, y: .45 }, as = { x: .45, y: .45 };
+function at(x, y, sel) { const r = stage.getBoundingClientRect(); return document.elementsFromPoint(r.left + x * W(), r.top + y * H()).map(e => e.closest(sel)).find(Boolean); }
+const inside = (el, x, y) => { const r = el.getBoundingClientRect(); return x * W() > r.left - 14 && x * W() < r.right + 14 && y * H() > r.top - 14 && y * H() < r.bottom + 14; };
+function act(f, now) {
+  fb.update(f, now);
+  if (f.move) { ax.x = f.x; ax.y = f.y; } // the arrow stays put while a palm scrolls
+  if (f.mode === 'pointing' && user && ++wasPointing > 25) done('move');
+  if (wheel && f.palm?.armed) wheel.armed = true;
+  const types = f.events.map(e => e.type);
+  if (types.includes('down') && types.includes('up')) {
+    if (at(f.x, f.y, '[data-act]')) { $('ans').classList.toggle('on'); $('ans').textContent = $('ans').classList.contains('on') ? '5 metres per second, every second' : 'Show answer'; if (user) done('click'); }
+  } else if (types.includes('down')) {
+    if (inside($('file'), f.x, f.y) && !$('file').classList.contains('in')) { const r = $('file').getBoundingClientRect(); held = { dx: f.x * W() - r.left, dy: f.y * H() - r.top }; $('file').classList.add('held'); }
+  }
+  if (held) {
+    Object.assign($('file').style, { left: f.x * W() - held.dx + 'px', top: f.y * H() - held.dy + 'px', right: 'auto', bottom: 'auto' });
+    $('folder').classList.toggle('over', inside($('folder'), f.x, f.y));
+  }
+  if (types.includes('up') && held) {
+    held = null; $('file').classList.remove('held'); $('folder').classList.remove('over');
+    if (inside($('folder'), f.x, f.y)) { $('file').classList.add('in'); $('fn').textContent = 'Physics (1)'; if (user) done('drag'); setTimeout(resetFile, 2200); }
+  }
+  for (const e of f.events) if (e.type === 'scroll') { $('doc').scrollTop -= e.delta * .55; if (user) done('scroll'); }
+  const w = f.palm?.scrolling ? ['Scrolling', 'The page follows your hand'] : WORDS[f.mode] || WORDS.ready;
+  $('pt').textContent = w[0]; $('ph').textContent = w[1];
+}
+function resetFile() { $('file').removeAttribute('style'); $('file').classList.remove('in'); $('fn').textContent = 'Physics'; }
+
+/* the camera's view, as the points the tracker reports */
+function drawHand(c, x, y, s, p) {
+  const pts = hand(p).map(([a, b]) => [x + a * s, y + b * s]), on = ACTIVE[p];
+  c.lineWidth = Math.max(1.4, s * .06); c.lineCap = 'round'; c.strokeStyle = 'rgba(255,255,255,.75)';
+  for (const [a, b] of BONES) { c.beginPath(); c.moveTo(...pts[a]); c.lineTo(...pts[b]); c.stroke(); }
+  pts.forEach((q, i) => { c.fillStyle = on.includes(i) ? '#0091ff' : '#fff'; c.beginPath(); c.arc(q[0], q[1], on.includes(i) ? s * .13 : s * .055, 0, 7); c.fill(); });
+}
+const cam = $('cam'), cc = cam.getContext('2d'), pc = $('pc').getContext('2d');
+let hx = .5, hy = .5;
+function drawCam(x, y) {
+  hx += (x - hx) * .5; hy += (y - hy) * .5;
+  const d = devicePixelRatio || 1, w = cam.clientWidth, h = cam.clientHeight;
+  if (cam.width !== Math.round(w * d)) { cam.width = Math.round(w * d); cam.height = Math.round(h * d); }
+  cc.setTransform(d, 0, 0, d, 0, 0); cc.clearRect(0, 0, w, h);
+  drawHand(cc, w * (.2 + hx * .6), h * (.74 + (hy - .5) * .3), Math.min(w, h) * .31, cur);
+  pc.clearRect(0, 0, 80, 80); drawHand(pc, 42, 66, 27, cur);
+}
+
+/* input */
+const local = e => { const r = stage.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+const wake = () => { if (!user) { user = true; press = null; tapTicks = 0; wheel = null; if (held) { held = null; $('file').classList.remove('held'); } resetFile(); $('doc').scrollTop = 0; $('ans').classList.remove('on'); $('ans').textContent = 'Show answer'; } idleAt = performance.now(); };
+if (!touch) {
+  stage.addEventListener('pointermove', e => { wake(); const p = local(e); if (press && Math.hypot(p.x - press.x, p.y - press.y) > 6) press.moved = true; Object.assign(m, p); });
+  stage.addEventListener('pointerdown', e => { wake(); e.preventDefault(); stage.setPointerCapture(e.pointerId); press = { ...local(e), t: performance.now(), moved: false }; window.focus(); });
+  const up = () => { if (!press) return; if (!press.moved && performance.now() - press.t <= 170) tapTicks = 3; press = null; };
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+  stage.addEventListener('wheel', e => {
+    const d = $('doc'), end = e.deltaY > 0 ? d.scrollTop >= d.scrollHeight - d.clientHeight - 2 : d.scrollTop <= 1;
+    if (end || !at(m.x / W(), m.y / H(), '.win')) return; // let the page scroll past the prototype
+    e.preventDefault(); wake(); spin(e.deltaY);
+  }, { passive: false });
+}
+function spin(dy) {
+  const now = performance.now();
+  wheel ??= { start: now, off: 0, want: 0 };
+  wheel.last = now; wheel.want = Math.max(-.32, Math.min(.32, wheel.want - dy * .0005));
+}
+
+/* until you take over, it plays by itself */
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const go = async (x, y, ms = 900) => { const a = { ...m }, t0 = performance.now(); while (!user) { const k = Math.min(1, (performance.now() - t0) / ms), e = k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2; m.x = a.x + (x - a.x) * e; m.y = a.y + (y - a.y) * e; if (k >= 1) return; await wait(16); } };
+const mid = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+async function show() {
+  while (true) {
+    if (user) { if (!touch && performance.now() - idleAt > 20000 && !press) user = false; else { await wait(500); continue; } }
+    $('doc').scrollTop = 0; resetFile();
+    await go(...mid($('ans'))); await wait(400); if (user) continue; tapTicks = 3; await wait(1300);
+    if (user) continue; await go(...mid($('file')), 1000); await wait(350); if (user) continue;
+    press = { t: performance.now(), moved: true }; await wait(420); await go(...mid($('folder')), 1300); await wait(350); if (user) continue; press = null; await wait(1500);
+    if (user) continue; await go(W() * .3, H() * .45); await wait(300);
+    for (let i = 0; i < 14 && !user; i++) { spin(38); await wait(90); } await wait(1600);
+    if (user) continue; if ($('ans').classList.contains('on')) { $('ans').classList.remove('on'); $('ans').textContent = 'Show answer'; }
+  }
+}
+setInterval(tick, 45);
+addEventListener('resize', () => fb.resize());
+(function loop(now) { fb.frame(now); as.x += (ax.x - as.x) * .38; as.y += (ax.y - as.y) * .38; $('arrow').style.transform = `translate(${as.x * W() - 2}px,${as.y * H() - 2}px)`; requestAnimationFrame(loop); })(performance.now());
+if (!still) show();
+if (touch) document.querySelectorAll('#tasks li').forEach((li, i) => { li.innerHTML = '<span>' + ['<b>Point</b> to move', '<b>Thumb tap</b> to click', '<b>Two fingers</b> to drag', '<b>Open palm</b> to scroll'][i] + '</span>'; });
+window.ac = { engine, m };
+</script>
+</body>
+</html>
