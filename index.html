@@ -1785,6 +1785,8 @@ S.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0
 .gm-win .acts a:active,.gm-win .acts button:active{translate:3px 3px;box-shadow:none}
 
 .gm-confetti{position:fixed;inset:0;z-index:95;pointer-events:none}
+/* below this width the page titles reach the top-right corner, so the badge sits bottom right */
+@media (max-width:1340px){.gm-hud{top:auto;bottom:16px}}
 @media (max-width:640px){
   .gm-hud{top:auto;bottom:12px;right:12px;padding:7px 10px 7px 8px}
   .gm-hud .tx{min-width:92px}
