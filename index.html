@@ -458,7 +458,7 @@ html.cc .mi .st{--cur:none}
     <button class="back" data-back><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button>
     <div class="mini" aria-hidden="true" style="display:grid;place-items:center"><b>Motion</b><svg width="26" height="26" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="var(--teal)"/></svg></div>
     <h1><span>[M]</span>Motion design</h1>
-    <p>Concept films for brands like Google Pay, Spotify, Nike and CRED, micro-interactions from my own products, and pieces built in Rive that you can hover, click and play with. There's also a corner of 3D work: loops and stills rendered in Blender.</p>
+    <p>Concept films for brands like Google Pay, Spotify, Nike and CRED, micro-interactions from my own products, and pieces built in Rive that you can hover, click and play with. There's also a corner of 3D work: loops and stills.</p>
   </aside>
   <div class="mcol">
     <section class="sec" aria-label="Motion graphics">
@@ -1213,7 +1213,7 @@ document.getElementById('reel2').innerHTML=MOTION.map(([f,t,w,hh,d,snd,cr],i)=>`
 /* blender: loops then stills */
 const B3D=[['buoy','Sea storm buoy',1920,1080,'10s',1],['factory','Factory',1920,1080,'3s',1],['minecraft','Minecraft fall',1920,1080,'6s',1],
  ['coffee','Coffee shop at night',1600,1200,'still',0],['room','Isometric living room',1080,1080,'still',0]];
-document.getElementById('reel3').innerHTML=B3D.map(([f,t,w,hh,d,v],i)=>`<figure class="mv pre">${v?`<video muted loop playsinline preload="none" width="${w}" height="${hh}" data-poster="blender/${f}.webp" data-src="blender/${f}.mp4" aria-label="${t}"></video>`:`<img loading="lazy" decoding="async" src="blender/${f}.webp" width="${w}" height="${hh}" alt="${t}, rendered in Blender" loading="lazy">`}<figcaption class="cap"><h3>${t}</h3><span class="meta"><b>${String(i+1).padStart(4,'0')}</b> · ${d}</span></figcaption></figure>`).join('');
+document.getElementById('reel3').innerHTML=B3D.map(([f,t,w,hh,d,v],i)=>`<figure class="mv pre">${v?`<video muted loop playsinline preload="none" width="${w}" height="${hh}" data-poster="blender/${f}.webp" data-src="blender/${f}.mp4" aria-label="${t}"></video>`:`<img loading="lazy" decoding="async" src="blender/${f}.webp" width="${w}" height="${hh}" alt="${t}" loading="lazy">`}<figcaption class="cap"><h3>${t}</h3><span class="meta"><b>${String(i+1).padStart(4,'0')}</b> · ${d}</span></figcaption></figure>`).join('');
 {
  const vids=[...document.querySelectorAll('.mv video')];
  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200px 0px'});
