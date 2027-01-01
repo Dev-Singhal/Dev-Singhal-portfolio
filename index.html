@@ -202,7 +202,7 @@ html.booting [data-boot]{opacity:0;filter:blur(10px);animation:fallback 0s 2.5s 
       </svg>
       </div>
     </div>
-    <div class="scene s2 phn" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="work/tripmates.webp" data-src="work/tripmates.mp4"></video></div>
+    <div class="scene s2 phn" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="work/tripmates.webp?v=2" data-src="work/tripmates.mp4?v=2"></video></div>
     <div class="scene s3 phn" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="work/spotify.webp" data-src="work/spotify.mp4"></video></div>
     <div class="scene s4" aria-hidden="true"><svg viewBox="0 0 320 224" class="acs">
         <rect x="20" y="52" width="148" height="112" rx="8" fill="#fafafa"/><path d="M20 60a8 8 0 0 1 8-8h132a8 8 0 0 1 8 8v6H20z" fill="#e4e5ea"/>
@@ -840,15 +840,51 @@ html.cc .mi .st{--cur:none}
 <style>
 .tmhero{margin:24px 0 0;border-radius:4px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(90% 80% at 50% 20%,#ffe3ec,#f7b7c9);display:grid;place-items:center;padding:28px 16px}
 .tmhero video{height:min(520px,70vh);width:auto;aspect-ratio:402/874;border-radius:28px;box-shadow:0 0 0 6px #111,0 24px 50px -20px rgba(0,0,0,.5);background:#fff;object-fit:cover}
-.slides{position:relative;margin-top:18px}
-.slv{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff}
-.slv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s var(--ease)}
-.slv img.on{opacity:1}
-.slv .ph{position:absolute;inset:0;display:grid;place-items:center;background:repeating-linear-gradient(135deg,var(--bg) 0 10px,color-mix(in srgb,var(--line) 50%,var(--bg)) 10px 11px);color:var(--label);font:400 12px var(--mono)}
-.thumbs{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scroll-snap-type:x mandatory}
-.thumbs button{all:unset;cursor:pointer;flex:none;width:80px;aspect-ratio:16/9;border-radius:3px;border:1px solid var(--line);background:var(--card) center/cover no-repeat;scroll-snap-align:start;font:400 10px var(--mono);color:var(--label);display:grid;place-items:center;transition:border-color .2s}
-.thumbs button[aria-current=true]{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
-.thumbs button:focus-visible{outline:2px solid var(--teal)}
+.tmst{margin:20px 0 0;border:1px solid var(--line);background:radial-gradient(90% 80% at 50% 20%,#ffe3ec,#f7b7c9);color:#3b1420}
+.tmst.pl{background:var(--card);color:var(--ink)}
+.tmst.pl .tmph{box-shadow:0 0 0 5px #111,0 0 0 6px light-dark(transparent,#4a4a4a),0 22px 40px -20px rgba(0,0,0,.45)}
+.tmrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:28px 28px 22px}
+.tmrow figure,.tmmo figure{margin:0}
+.tmph{display:block;width:100%;height:auto;aspect-ratio:402/874;border-radius:26px;box-shadow:0 0 0 5px #111,0 22px 40px -20px rgba(80,10,35,.55);background:#fff;object-fit:cover}
+.tmrow figcaption{margin-top:18px;font-size:13px;line-height:1.5;text-align:center}
+.tmmo{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:40px;align-items:center;padding:32px 40px}
+.tmmo h3{font:800 19px/1.3 var(--sans);letter-spacing:-.01em;margin:0 0 10px}
+.cs .tmmo p{margin:0}
+.cs .tmmo p+p{margin-top:12px}
+.tmq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.cs .tmq h3,.cs .tmop h3,.cs .tmgd h3,.cs .tmmt h3{font:800 15px/1.4 var(--sans);margin:0 0 8px;color:var(--ink)}
+.cs .tmq p,.cs .tmgd p,.cs .tmmt p{font-size:14px;color:var(--soft)}
+.tmop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.tmop .pc{display:flex;flex-direction:column}
+.tmop svg{display:block;width:30px;height:30px;color:var(--label);margin-bottom:14px}
+.tmop h3 small{display:block;font:500 12px/1.5 var(--sans);color:var(--label)}
+.tmop dl{margin:6px 0 16px;font-size:13px;line-height:1.5;color:var(--soft)}
+.tmop dt{font-weight:800;color:var(--ink);margin-top:8px}.tmop dd{margin:0}
+.tmop .vd{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:13px;font-weight:800;color:var(--label)}
+.tmop .yes{border-color:var(--teal)!important}.tmop .yes svg,.tmop .yes .vd{color:var(--teal)}
+.tmst6{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.tmst6 li{position:relative;padding:22px 10px 0 0;font-size:12.5px;line-height:1.55;color:var(--soft)}
+.tmst6 li::before{content:"";position:absolute;left:0;top:0;width:9px;height:9px;background:var(--teal)}
+.tmst6 li:not(:last-child)::after{content:"";position:absolute;left:15px;right:6px;top:4px;height:1px;background:var(--line-hi)}
+.tmst6 b,.tmtab b{display:block;font-size:14px;font-weight:800;color:var(--ink);margin-bottom:4px}
+.tmst6 span,.tmtab span{display:block}
+.tmtab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.tmtab .pc{font-size:13px;line-height:1.9;color:var(--soft)}.cs .tmtab .pc b{font:800 15px/1.4 var(--sans);color:var(--ink);margin-bottom:6px}
+.tmgd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,210px);gap:32px;align-items:center;padding:32px}
+.cs .tmgd p{margin:0}.tmgd figure{margin:0}.tmgd div+div{margin-top:26px}
+.tmmt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.tmmt .pc{display:flex;flex-direction:column}
+.tmmt .pc p{margin-bottom:18px}
+.tmfr{margin-top:auto;display:inline-grid;justify-items:center;width:max-content;max-width:100%;font-size:13px;font-weight:700;line-height:1.4;color:var(--ink);text-align:center}
+.tmfr span+span{border-top:1.5px solid var(--teal);margin-top:5px;padding-top:5px;width:100%}
+.cs h2.tmh{margin-top:44px}
+@media (max-width:640px){
+ .tmrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;padding:24px 24px 20px;scrollbar-width:none}.tmrow::-webkit-scrollbar{display:none}
+ .tmrow figure{flex:0 0 62%;scroll-snap-align:center}
+ .tmmo,.tmgd{grid-template-columns:minmax(0,1fr);justify-items:center;padding:28px 24px;gap:26px}.tmmo figure,.tmgd figure{width:min(210px,64%)}.tmgd figure{order:-1}
+ .tmq,.tmop,.tmtab,.tmmt{grid-template-columns:minmax(0,1fr)}
+ .tmst6{grid-template-columns:minmax(0,1fr)}.tmst6 li{padding:0 0 16px 24px}.tmst6 li::before{top:6px}.tmst6 li:not(:last-child)::after{left:4px;right:auto;top:20px;bottom:0;width:1px;height:auto}
+}
 .tmproto{margin-top:16px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#ece8ea;height:min(900px,92vh)}
 .tmproto iframe{display:block;width:100%;height:100%;border:0}
 </style>
@@ -864,31 +900,122 @@ html.cc .mi .st{--cur:none}
   <div class="cs">
     <section class="hero" id="t-intro">
       <h1>Designing a travel companion app with AI</h1>
-      <p>A group travel matchmaking app, designed in Figma and built into a fully interactive prototype.</p>
+      <p>TripMates helps you find people who are going where you want to go, and plan the trip with them. I designed it in Figma, then built it into a prototype you can tap through.</p>
       <a class="btn3" href="#t-proto" data-jump="t-proto">Try the prototype<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-      <div class="probs" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px">
-        <div class="pc"><b>01</b><p>Figma to a fully interactive prototype in 20 screens</p></div>
-        <div class="pc"><b>02</b><p>Onboarding to group voting: a full travel-matching flow</p></div>
-      </div>
-      <div class="tmhero"><video muted loop playsinline preload="none" data-poster="work/tripmates.webp" data-src="work/tripmates.mp4" aria-label="TripMates app: opening a trip, asking to join and voting in the group chat"></video></div>
+      <div class="facts"><div><span>Team</span><b>Me and Claude</b></div><div><span>Platform</span><b>Mobile app</b></div><div><span>Type</span><b>Concept, from a brief I found online</b></div></div>
+      <div class="tmhero"><video muted loop playsinline preload="none" data-poster="work/tripmates.webp?v=2" data-src="work/tripmates.mp4?v=2" aria-label="TripMates app: opening a trip, asking to join and voting in the group chat"></video></div>
     </section>
 
-    <section id="t-slides">
-      <div class="kick">01 · The case study</div>
-      <h2>Walkthrough</h2>
-      <p>Use the arrows, the thumbnails, or your keyboard's left and right keys.</p>
-      <div class="slides">
-        <div class="slv" id="tslv"></div>
-        <div class="snav"><button data-d="-1" aria-label="Previous slide"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><button data-d="1" aria-label="Next slide"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button><i id="tcount">1 / 22</i></div>
-        <div class="thumbs" id="tthumbs"></div>
+    <section id="t-product">
+      <div class="kick">01 · The product</div>
+      <h2>What's the product?</h2>
+      <p>The problem statement was one line:</p>
+      <p class="callout" style="margin:0 0 20px">Design an app that helps travellers connect with each other and form groups for upcoming trips.</p>
+      <p>So I designed TripMates. You can join a group that's already going somewhere, or create your own trip and let people ask to come along. If it goes well, you make a few friends on the way.</p>
+      <h2 class="tmh">A few prompts later</h2>
+      <p>I used Claude to look into how people find travel company. Three things shaped the app:</p>
+      <div class="probs" style="margin-bottom:18px">
+        <div class="pc"><b>01</b><p>Meeting new people makes the trip itself better.</p></div>
+        <div class="pc"><b>02</b><p>People look for company before they finalise a plan.</p></div>
+        <div class="pc"><b>03</b><p>Splitting the cost is a big reason to go as a group.</p></div>
+      </div>
+      <p>So the people come first, the plan can still change, and every trip page shows the cost per person.</p>
+    </section>
+
+    <section id="t-questions">
+      <div class="kick">02 · Initial ideas</div>
+      <h2>Four questions before any screens</h2>
+      <div class="tmq">
+        <div class="pc"><h3>Who is it for?</h3><p>Adults only, so it stays safe. Within that, I designed for people in their 20s. They're looking for new friends and their plans are flexible, while older travellers often go with family.</p></div>
+        <div class="pc"><h3>How big can a group be?</h3><p>Three to ten people. Two starts to feel like a dating app. More than ten is hard for one host to manage, and the chat turns into noise.</p></div>
+        <div class="pc"><h3>How do you know someone is real?</h3><p>I considered government IDs, social media and reviews. Social media was out: profiles are easy to fake, and sharing yours with strangers is a privacy problem. I kept IDs for trust, and reviews to show what someone is like to travel with.</p></div>
+        <div class="pc"><h3>Should it book the trip too?</h3><p>This one confused me for a while. Itineraries, tickets and hotels would make it an end-to-end app, but a chaotic one. The problem was finding people, so I stuck to that.</p></div>
+      </div>
+    </section>
+
+    <section id="t-match">
+      <div class="kick">03 · Matching</div>
+      <h2>How should strangers become a group?</h2>
+      <p>I could think of three ways to match travellers.</p>
+      <div class="tmop">
+        <div class="pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M4 9l-2 3 2 3M20 9l2 3-2 3"/></svg><h3>Swiping<small>Like Tinder</small></h3><dl><dt>Good</dt><dd>Quick decisions, high engagement</dd><dt>Bad</dt><dd>It's about looks, and says nothing about the trip</dd></dl><div class="vd">Rejected: feels like dating</div></div>
+        <div class="pc yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.4-4 3-6 6.5-6s6.1 2 6.5 6M19 8v6M16 11h6"/></svg><h3>Request to join<small>Like Airbnb</small></h3><dl><dt>Good</dt><dd>You see the plan and the people, so you only ask when you mean it</dd><dt>Bad</dt><dd>More effort, and slower to match</dd></dl><div class="vd">Selected: safer, less noise</div></div>
+        <div class="pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11v8H9l-3 3v-3H4z"/><path d="M18 9h2v8h-2v3l-3-3h-4"/></svg><h3>Direct messages<small>Like a forum</small></h3><dl><dt>Good</dt><dd>Complete freedom to talk</dd><dt>Bad</dt><dd>Spam, and inboxes full of people nobody has checked</dd></dl><div class="vd">Rejected: too much for hosts</div></div>
+      </div>
+      <div class="tmst pl phn"><div class="tmmo"><figure><video class="tmph" muted loop playsinline preload="none" data-poster="tripmates/ask.webp" data-src="tripmates/ask.mp4" aria-label="Asking to join a trip: your photo flies into the open spot and the button changes to Request sent"></video></figure><div><h3>Asking feels like taking a seat</h3><p>The trip page shows who's going, what you have in common, and a tile marked “Your spot”.</p><p>When you ask to join, your photo flies into that spot and waits for the host. It's a request, but it already looks like your trip.</p></div></div></div>
+    </section>
+
+    <section id="t-map">
+      <div class="kick">04 · The map</div>
+      <h2>Six steps in, then three tabs</h2>
+      <p>With the questions answered, I mapped what the first version needed. Sign-up does the matching work, so it takes the most steps, but each one is short.</p>
+      <ol class="tmst6">
+        <li><b>Sign in</b><span>Email</span><span>Social login</span></li>
+        <li><b>Code</b><span>Sent by email</span></li>
+        <li><b>About you</b><span>Name, photo</span><span>Birthday</span><span>Gender</span><span>City</span></li>
+        <li><b>Your vibe</b><span>Stay</span><span>Activities</span><span>Budget</span><span>Pace</span></li>
+        <li><b>Your crew</b><span>Age</span><span>Group size</span><span>Languages</span><span>Boundaries</span></li>
+        <li><b>Promise</b><span>Community rules</span></li>
+      </ol>
+      <div class="tmtab">
+        <div class="pc"><b>Explore</b><span>Almost full groups</span><span>Best matches</span><span>Trending destinations</span><span>Create a trip</span></div>
+        <div class="pc"><b>Messages</b><span>Active chats</span><span>Requests you sent</span><span>Inbox for hosts</span><span>Past trips</span></div>
+        <div class="pc"><b>Profile</b><span>About you</span><span>Verification and reviews</span><span>Travel style</span><span>Boundaries</span></div>
+      </div>
+    </section>
+
+    <section id="t-designs">
+      <div class="kick">05 · Final designs</div>
+      <h2>Onboarding</h2>
+      <p>These answers decide who you meet, so they have to be easy to give. There are only a few on each screen, and your card at the top fills in as you go, so you see what others will see.</p>
+      <div class="tmst phn"><div class="tmrow"><figure><img class="tmph" loading="lazy" decoding="async" src="tripmates/about.webp" width="482" height="1048" alt="About you screen with name, birthday, gender and city filled in"><figcaption>The basics, on a card others will see</figcaption></figure><figure><img class="tmph" loading="lazy" decoding="async" src="tripmates/vibe.webp" width="482" height="1048" alt="Your vibe screen with a homestay and three activities picked"><figcaption>How you like to travel</figcaption></figure><figure><img class="tmph" loading="lazy" decoding="async" src="tripmates/crew.webp" width="482" height="1048" alt="Your crew screen with sliders for age and group size, shown with faces"><figcaption>Who you'd travel with</figcaption></figure></div></div>
+      <div class="tmst pl phn"><div class="tmmo"><figure><video class="tmph" muted loop playsinline preload="none" data-poster="tripmates/promise.webp" data-src="tripmates/promise.mp4" aria-label="Holding the promise button: faces spin around the logo, then your photo joins them in the middle"></video></figure><div><h3>A promise you have to hold</h3><p>Before you get in, you promise to treat everyone with respect. A checkbox is easy to tick without reading, so this one makes you press and hold.</p><p>The faces speed up as you hold. Finish it, and you're in the middle of them.</p></div></div></div>
+    </section>
+
+    <section id="t-explore" data-toc="t-designs">
+      <h2>Explore</h2>
+      <p>Groups that need one more person come first, because they leave soonest. Below them are your best matches, each with a reason, like "All 3 love food too".</p>
+      <div class="tmst phn"><div class="tmrow"><figure><img class="tmph" loading="lazy" decoding="async" src="tripmates/explore.webp" width="482" height="1048" alt="Explore page with almost full groups and best matches"><figcaption>Urgent groups, then your best matches</figcaption></figure><figure><img class="tmph" loading="lazy" decoding="async" src="tripmates/place.webp" width="482" height="1048" alt="Goa page listing four groups with dates, faces and spots left"><figcaption>Every group going to one place</figcaption></figure><figure><img class="tmph" loading="lazy" decoding="async" src="tripmates/filters.webp" width="482" height="1048" alt="Filters tray with budget, group size, women-only groups and activities"><figcaption>Filters start from your sign-up answers, with women-only groups for women</figcaption></figure></div></div>
+    </section>
+
+    <section id="t-create" data-toc="t-designs">
+      <h2>Create a trip</h2>
+      <p>Can't find the right trip? Host your own. It takes five steps, and your travel style is already filled in from sign-up.</p>
+      <div class="tmst pl phn"><div class="tmmo"><figure><video class="tmph" muted loop playsinline preload="none" data-poster="tripmates/map.webp" data-src="tripmates/map.mp4" aria-label="Picking Udupi, Jaipur and Goa: the map of India flies to each place and drops its photo as a pin"></video></figure><div><h3>The map goes there first</h3><p>Tap a place and the map flies to it, then the photo drops in as a pin.</p><p>Filling in a form isn't exciting. Watching the map move to Goa is a little bit like leaving.</p></div></div></div>
+      <div class="tmst phn"><div class="tmrow"><figure><img class="tmph" loading="lazy" decoding="async" src="tripmates/dates.webp" width="482" height="1048" alt="Calendar with 12 to 15 January selected"><figcaption>Dates: drag across the calendar</figcaption></figure><figure><img class="tmph" loading="lazy" decoding="async" src="tripmates/size.webp" width="482" height="1048" alt="Size and style step with six people, budget, pace, stay and transport"><figcaption>Size, budget and style</figcaption></figure><figure><img class="tmph" loading="lazy" decoding="async" src="tripmates/rules.webp" width="482" height="1048" alt="Activities and group rules, with Meet first in public or online switched on"><figcaption>Activities, and rules for the group</figcaption></figure></div></div>
+    </section>
+
+    <section id="t-messages" data-toc="t-designs">
+      <h2>Messages</h2>
+      <p>Hosts see who's asking, what they wrote and what they like, then accept or say not now. On the other side, you can always see where your request stands.</p>
+      <div class="tmst phn"><div class="tmrow"><figure><img class="tmph" loading="lazy" decoding="async" src="tripmates/inbox.webp" width="482" height="1048" alt="Inbox with two requests to join a trip to Udupi"><figcaption>Requests a host receives</figcaption></figure><figure><img class="tmph" loading="lazy" decoding="async" src="tripmates/sent.webp" width="482" height="1048" alt="Requests tab with one waiting and one declined"><figcaption>Requests you sent</figcaption></figure><figure><img class="tmph" loading="lazy" decoding="async" src="tripmates/group.webp" width="482" height="1048" alt="Group info with members and votes on places to visit"><figcaption>Group info, with votes on places</figcaption></figure></div></div>
+      <div class="tmst pl phn"><div class="tmmo"><figure><video class="tmph" muted loop playsinline preload="none" data-poster="tripmates/vote.webp" data-src="tripmates/vote.mp4" aria-label="Voting in the group chat: faces hop onto Goa and Leh until Goa wins"></video></figure><div><h3>Votes with faces</h3><p>Someone asks where to go next, and the chat goes quiet. So I put a poll in it.</p><p>Each face hops onto the place they pick, so you see who wants what, not just a number.</p></div></div></div>
+    </section>
+
+    <section id="t-profile" data-toc="t-designs">
+      <h2>Profile</h2>
+      <p>This is what a host checks before saying yes: a verified ID, and reviews from people you've travelled with.</p>
+      <div class="tmst phn"><div class="tmrow"><figure><img class="tmph" loading="lazy" decoding="async" src="tripmates/profile.webp" width="482" height="1048" alt="Your own profile with trips, rating, travel style and boundaries"><figcaption>Your profile</figcaption></figure><figure><img class="tmph" loading="lazy" decoding="async" src="tripmates/verify.webp" width="482" height="1048" alt="Verify your identity screen asking for a government ID"><figcaption>ID verification</figcaption></figure><figure><img class="tmph" loading="lazy" decoding="async" src="tripmates/member.webp" width="482" height="1048" alt="Another traveller&#39;s profile with a verified badge, things in common and reviews"><figcaption>Someone else's, with what you share</figcaption></figure></div></div>
+    </section>
+
+    <section id="t-safety">
+      <div class="kick">06 · Guardrails and success metrics</div>
+      <h2>What if something goes wrong?</h2>
+      <p>People are meeting strangers here, so I set two rules while designing. Both are designs for now, not part of the prototype.</p>
+      <div class="tmst pl phn"><div class="tmgd"><div><div><h3>A check-in on the day of the trip</h3><p>The app asks if you've safely met your group. If you pick "No, I feel unsafe", it flags the trip, notifies local emergency contacts and saves your last known location.</p></div><div><h3>Three requests at a time</h3><p>If a host says no, you can send another. This stops people from joining several groups and cancelling most of them later, and it keeps the host's inbox short.</p></div></div><figure><img class="tmph" loading="lazy" decoding="async" src="tripmates/safe.webp" width="482" height="1048" alt="Trip day check-in: Have you safely met up with your group? Yes, ready to travel, or No, I feel unsafe"></figure></div></div>
+      <h2 class="tmh">How I'd know it's working</h2>
+      <div class="tmmt">
+        <div class="pc"><h3>Safety check-in rate</h3><p>Are people meeting genuine travellers, without any risk?</p><div class="tmfr"><span>Safe check-ins</span><span>All check-in alerts</span></div></div>
+        <div class="pc"><h3>Trip completion rate</h3><p>Do the groups that form actually go on the trip?</p><div class="tmfr"><span>Completed trips</span><span>All trips</span></div></div>
+        <div class="pc"><h3>Match conversion rate</h3><p>Are filters and matches bringing the right people to hosts?</p><div class="tmfr"><span>Accepted requests</span><span>All requests</span></div></div>
       </div>
     </section>
 
     <section id="t-proto">
-      <div class="kick">02 · Prototype</div>
+      <div class="kick">07 · Prototype</div>
       <h2>Try it yourself</h2>
-      <p>The full flow from onboarding to group voting, running right here. Click through it like you would on a phone.</p>
-      <div class="tmproto"><iframe data-src="tmproto/index.html" title="Interactive prototype: TripMates" loading="lazy"></iframe></div>
+      <p>The full flow from onboarding to group voting, running right here. Click through it like you would on a phone. I built it with Claude and hosted it on GitHub, and it took a lot of tokens.</p>
+      <div class="tmproto"><iframe data-src="tmproto/index.html?v=2" title="Interactive prototype: TripMates" loading="lazy"></iframe></div>
       <p style="margin-top:20px;color:var(--ink)">Thanks for reading.</p>
       <div class="next" style="margin-top:28px"><a href="#work">← All work</a><a href="#spotify">Spotify case study →</a></div>
     </section>
@@ -1053,8 +1180,6 @@ html.cc .mi .st{--cur:none}
 </style>
 <style>
 /* responsive */
-.slv{cursor:zoom-in}
-.slv:fullscreen{background:#fff;border:0;border-radius:0;cursor:zoom-out}
 .fsbtn{all:unset;cursor:pointer;margin-left:auto;font:400 11px var(--mono);color:var(--label);padding:4px 8px;border:1px solid var(--line);border-radius:4px}
 .fsbtn:hover{color:var(--ink)}
 @media (max-width:900px){
@@ -1094,7 +1219,7 @@ body{font-family:var(--sans);font-weight:500;letter-spacing:-.005em}
 *:not(.kn):not(.tg):not(.rp):not(.ph):not(.ph *):not(.kf):not(video):not(.dots i):not(.orbbox *):not(.phn *){border-radius:0!important}
 
 /* elevated (plunk) surfaces */
-.tile,.tk,.wc,.ent,.mini,.slv,.protof,.tmproto,.q,.pc{box-shadow:var(--plunk);border-color:var(--line-hi)!important}
+.tile,.tk,.wc,.ent,.mini,.protof,.tmproto,.q,.pc{box-shadow:var(--plunk);border-color:var(--line-hi)!important}
 .tile{transition:border-color .24s,translate .12s ease-in-out,box-shadow .12s ease-in-out,opacity .8s var(--ease),filter .9s var(--ease)}
 .tile:active{scale:1;translate:3px 3px;box-shadow:none}
 .tk,.wc{transition:translate .12s ease-in-out,box-shadow .12s ease-in-out,opacity .7s var(--ease),filter .8s var(--ease)}
@@ -1259,7 +1384,7 @@ const WORK=[
 if(!DRAFT_OK)WORK.pop();
 {
  const bloqArt=document.querySelector('.scene.s1').innerHTML,acArt=document.querySelector('.scene.s4')?.innerHTML;
- const thumb=w=>w.th==='bloq'?`<div class="wt s1">${bloqArt}</div>`:w.th==='aircursor'?`<div class="wt s4 art">${acArt}</div>`:`<div class="wt ${w.th==='tripmates'?'s2':'s3'}"><video muted loop playsinline preload="none" data-poster="work/${w.th}.webp" data-src="work/${w.th}.mp4"></video></div>`;
+ const thumb=w=>w.th==='bloq'?`<div class="wt s1">${bloqArt}</div>`:w.th==='aircursor'?`<div class="wt s4 art">${acArt}</div>`:`<div class="wt ${w.th==='tripmates'?'s2':'s3'}"><video muted loop playsinline preload="none" data-poster="work/${w.th}.webp?v=2" data-src="work/${w.th}.mp4?v=2"></video></div>`;
  const arrow='<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
  document.getElementById('wgrid').innerHTML=WORK.map(w=>`<article class="wc pre">${thumb(w)}<div class="in"><div class="meta"><span>${w.k}</span><b style="color:var(--teal)">${w.n}</b></div><h3>${w.t}</h3><ul>${w.p.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="wcta">${w.links.map(([l,u])=>`<a class="cta" href="${u}"${u[0]==='#'?'':' target="_blank" rel="noopener"'}>${l}${arrow}</a>`).join('')}</div></article>`).join('');
  const wio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}));
@@ -1317,32 +1442,17 @@ const BSHOTS={'0-0':'bloq/ml-0.webp','0-1':'bloq/ml-1.webp','1-0':'bloq/opt-0.we
 }
 
 /* tripmates case study */
-const TSLIDES=Array.from({length:22},(_,i)=>i<22?`tmslides/s${String(i+1).padStart(2,'0')}.webp`:null);
 {
  const tp2=document.getElementById('tripmatespage'),tocEl=document.getElementById('ttoc');
- const toc=[['t-intro','Overview'],['t-slides','The case study'],['t-proto','Prototype']];
+ const toc=[['t-intro','Overview'],['t-product','The product'],['t-questions','Initial ideas'],['t-match','Matching'],['t-map','The map'],['t-designs','Final designs'],['t-safety','Guardrails and metrics'],['t-proto','Prototype']];
  tocEl.innerHTML=toc.map(([id,t],i)=>`<li><a href="#${id}" data-t="${id}"><span>${String(i).padStart(2,'0')}</span>${t}</a></li>`).join('');
  tocEl.onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.getElementById(a.dataset.t).scrollIntoView({behavior:'smooth'})};
  tp2.querySelectorAll('[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.jump).scrollIntoView({behavior:'smooth'})});
- const slv=document.getElementById('tslv'),th=document.getElementById('tthumbs'),cnt=document.getElementById('tcount');let si=0;
- slv.innerHTML=TSLIDES.map((s,i)=>s?`<img src="${s}" alt="TripMates case study, slide ${i+1}" loading="lazy" class="${i?'':'on'}">`:`<div class="ph" style="${i?'display:none':''}">Slide ${i+1} of ${TSLIDES.length} · coming soon</div>`).join('');
- th.innerHTML=TSLIDES.map((s,i)=>`<button data-i="${i}" aria-label="Slide ${i+1}" aria-current="${i===0}" style="${s?`background-image:url(${s})`:''}">${s?'':i+1}</button>`).join('');
- const show=n=>{si=(n+TSLIDES.length)%TSLIDES.length;[...slv.children].forEach((c,k)=>{c.classList.toggle('on',k===si);if(c.classList.contains('ph'))c.style.display=k===si?'':'none'});[...th.children].forEach((b,k)=>b.setAttribute('aria-current',k===si));th.children[si].scrollIntoView({block:'nearest',inline:'nearest'});cnt.textContent=`${si+1} / ${TSLIDES.length}`};
- tp2.querySelectorAll('.slides .snav button').forEach(b=>b.onclick=()=>show(si+ +b.dataset.d));
- th.onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
- /* swipe + full screen */
- let sx=null,sy=0,moved=false;
- slv.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;moved=false},{passive:true});
- slv.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){moved=true;show(si+(dx<0?1:-1))}},{passive:true});
- const canFs=!!(slv.requestFullscreen||slv.webkitRequestFullscreen);
- const fs=()=>{const d=document;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}try{const r=(slv.requestFullscreen||slv.webkitRequestFullscreen).call(slv);if(r&&r.catch)r.catch(()=>{})}catch(_){}};
- if(canFs){slv.onclick=()=>{if(moved){moved=false;return}fs()};
-  const fb=document.createElement('button');fb.className='fsbtn';fb.type='button';fb.textContent='Full screen ⤢';fb.onclick=fs;cnt.after(fb)}
- else slv.style.cursor='default';
- addEventListener('keydown',e=>{if(tp2.hidden||!/Arrow(Left|Right)/.test(e.key)||/input|textarea/i.test(e.target.tagName))return;const r=slv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;e.preventDefault();show(si+(e.key==='ArrowRight'?1:-1))});
  const prog=document.getElementById('tprog'),secs=[...tp2.querySelectorAll('.cs section')];
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('rv0');e.target.querySelectorAll('video').forEach(v=>{if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})})}}),{threshold:.15});
- const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)tocEl.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.t===e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.remove('rv0')}),{threshold:0,rootMargin:'0px 0px -12% 0px'});
+ const still=matchMedia('(prefers-reduced-motion: reduce)'),vio=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(!on||still.matches)return v.pause();if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}),{threshold:.25});
+ tp2.querySelectorAll('.cs video').forEach(v=>vio.observe(v));
+ const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)tocEl.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.t===(e.target.dataset.toc||e.target.id)))}),{rootMargin:'-40% 0px -55% 0px'});
  secs.forEach((s,i)=>{if(i)s.classList.add('rv0');io.observe(s);spy.observe(s)});
  addEventListener('scroll',()=>{if(tp2.hidden)return;const m=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${m>0?scrollY/m:0})`},{passive:true});
 }
