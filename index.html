@@ -146,18 +146,8 @@ html.booting [data-boot]{opacity:0;filter:blur(10px);animation:fallback 0s 2.5s 
 .s2{background:radial-gradient(90% 80% at 50% 20%,#ffe3ec,#f7b7c9)}
 .s3{background:radial-gradient(90% 80% at 50% 30%,#1a4a2a,#06120a)}
 .scene.phn video{position:absolute;top:7%;left:50%;height:76%;width:auto;aspect-ratio:402/874;translate:-50% 0;border-radius:12px;box-shadow:0 14px 30px -12px rgba(0,0,0,.5),0 0 0 3px #111;background:#111;object-fit:cover}
-.s4{background:radial-gradient(80% 90% at 15% 0,#3d5a80,transparent),radial-gradient(70% 80% at 100% 100%,#6d4c7d,transparent),#1b2436}
-.acs path,.acs circle{vector-effect:none}
-.acs .hd path{fill:none;stroke:#fff;stroke-opacity:.8;stroke-width:2.4;stroke-linecap:round}.acs .hd .j{fill:#fff}.acs .hd .a{fill:#0091ff}
-.acs .fl,.acs .rg{animation:acmove 5s var(--ease) infinite}.acs .hd{animation:achand 5s var(--ease) infinite}
-.acs .h1a,.acs .r1{animation:acone 5s infinite}.acs .h2a,.acs .r2{animation:actwo 5s infinite}
-.acs .fo{transform-box:fill-box;transform-origin:center;animation:acfold 5s var(--ease) infinite}
-@keyframes acmove{0%,28%{transform:none}62%,84%{transform:translate(-30px,74px)}92%,100%{transform:none}}
-@keyframes achand{0%,28%{transform:none}62%,84%{transform:translate(-14px,26px)}92%,100%{transform:none}}
-@keyframes acone{0%,18%{opacity:1}20%,72%{opacity:0}74%,100%{opacity:1}}
-@keyframes actwo{0%,18%{opacity:0}20%,72%{opacity:1}74%,100%{opacity:0}}
-@keyframes acfold{0%,56%{transform:none}64%{transform:scale(1.12)}72%,100%{transform:none}}
-@media (prefers-reduced-motion:reduce){.acs .h1a,.acs .r1{opacity:0}}
+.s4{background:#000}
+.s4 video{position:absolute;left:50%;top:50%;height:112%;width:auto;aspect-ratio:1;translate:-50% -50%;object-fit:cover}
 .pill{position:absolute;left:8px;bottom:8px;z-index:3;font-size:13px;color:#fff;background:rgba(10,10,10,.82);padding:3px 8px;border-radius:6px;transition:opacity .3s}
 .dots{position:absolute;right:12px;top:14px;display:flex;gap:4px;z-index:3}
 .dots i{width:14px;height:2px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden;position:relative}
@@ -172,16 +162,7 @@ html.booting [data-boot]{opacity:0;filter:blur(10px);animation:fallback 0s 2.5s 
   <div class="reel">
     <div class="scene s2 phn on" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="work/tripmates.webp?v=3" data-src="work/tripmates.mp4?v=3"></video></div>
     <div class="scene s3 phn" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="work/spotify.webp" data-src="work/spotify.mp4"></video></div>
-    <div class="scene s4" aria-hidden="true"><svg viewBox="0 0 320 224" class="acs">
-        <rect x="20" y="52" width="148" height="112" rx="8" fill="#fafafa"/><path d="M20 60a8 8 0 0 1 8-8h132a8 8 0 0 1 8 8v6H20z" fill="#e4e5ea"/>
-        <g fill="#bfc1c9"><circle cx="29" cy="59" r="2.4"/><circle cx="37" cy="59" r="2.4"/><circle cx="45" cy="59" r="2.4"/></g>
-        <g fill="#d5d7de"><rect x="32" y="78" width="78" height="8" rx="4" fill="#3a3b42"/><rect x="32" y="96" width="122" height="5" rx="2.5"/><rect x="32" y="107" width="114" height="5" rx="2.5"/><rect x="32" y="118" width="122" height="5" rx="2.5"/><rect x="32" y="129" width="70" height="5" rx="2.5"/></g>
-        <g class="fo"><path d="M196 140a4 4 0 0 1 4-4h11l5 5h18a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4h-34a4 4 0 0 1-4-4z" fill="#5ab0ff"/><path d="M196 147h42v16a4 4 0 0 1-4 4h-34a4 4 0 0 1-4-4z" fill="#86c6ff"/></g>
-        <g class="fl"><path d="M236 62h15l7 7v19h-22z" fill="#fff"/><path d="M251 62l7 7h-7z" fill="#c9d3e0"/><path d="M240 74h13M240 79h13" stroke="#9aa7b8" stroke-width="1.6"/></g>
-        <rect x="104" y="14" width="112" height="26" rx="13" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-opacity=".35"/><circle cx="117" cy="27" r="9" fill="#0c1220" stroke="#0091ff" stroke-width="1.5"/><rect x="132" y="20" width="44" height="5" rx="2.5" fill="#fff"/><rect x="132" y="30" width="64" height="4" rx="2" fill="#fff" fill-opacity=".5"/>
-        <g class="rg"><circle class="r1" cx="247" cy="76" r="9" fill="none" stroke="#fff" stroke-width="2"/><circle class="r2" cx="247" cy="76" r="8" fill="#0091ff" stroke="#fff" stroke-width="2"/></g>
-        <g class="hd"><g transform="translate(284 146)"><g class="h1a"><path d="M0 0L-9.5 -6.8M-9.5 -6.8L-16.3 -15.3M-16.3 -15.3L-21.1 -24.5M-21.1 -24.5L-23.8 -33.3M0 0L-10.2 -31.3M-10.2 -31.3L-11.9 -43.4M-11.9 -43.4L-13 -51.5M-13 -51.5L-14 -58.2M-10.2 -31.3L-2.7 -33.3M-2.7 -33.3L-2.4 -41.5M-2.4 -41.5L-1.4 -36.7M-1.4 -36.7L-1.7 -29.9M-2.7 -33.3L4.4 -31.6M4.4 -31.6L4.8 -39.8M4.8 -39.8L5.8 -35M5.8 -35L5.4 -28.2M4.4 -31.6L10.9 -27.9M10.9 -27.9L11.2 -36M11.2 -36L12.2 -31.3M12.2 -31.3L11.9 -24.5M0 0L10.9 -27.9"/><g class="j"><circle cx="0" cy="0" r="1.9"/><circle cx="-9.5" cy="-6.8" r="1.9"/><circle cx="-16.3" cy="-15.3" r="1.9"/><circle cx="-21.1" cy="-24.5" r="1.9"/><circle cx="-23.8" cy="-33.3" r="1.9"/><circle cx="-10.2" cy="-31.3" r="1.9"/><circle cx="-11.9" cy="-43.4" r="1.9"/><circle cx="-13" cy="-51.5" r="1.9"/><circle cx="-2.7" cy="-33.3" r="1.9"/><circle cx="-2.4" cy="-41.5" r="1.9"/><circle cx="-1.4" cy="-36.7" r="1.9"/><circle cx="-1.7" cy="-29.9" r="1.9"/><circle cx="4.4" cy="-31.6" r="1.9"/><circle cx="4.8" cy="-39.8" r="1.9"/><circle cx="5.8" cy="-35" r="1.9"/><circle cx="5.4" cy="-28.2" r="1.9"/><circle cx="10.9" cy="-27.9" r="1.9"/><circle cx="11.2" cy="-36" r="1.9"/><circle cx="12.2" cy="-31.3" r="1.9"/><circle cx="11.9" cy="-24.5" r="1.9"/></g><g class="a"><circle cx="-14" cy="-58.2" r="4.1"/></g></g><g class="h2a"><path d="M0 0L-9.5 -6.8M-9.5 -6.8L-16.3 -15.3M-16.3 -15.3L-21.1 -24.5M-21.1 -24.5L-23.8 -33.3M0 0L-10.2 -31.3M-10.2 -31.3L-11.9 -43.4M-11.9 -43.4L-13 -51.5M-13 -51.5L-14 -58.2M-10.2 -31.3L-2.7 -33.3M-2.7 -33.3L-3 -46.5M-3 -46.5L-3.1 -55.3M-3.1 -55.3L-3.2 -62.7M-2.7 -33.3L4.4 -31.6M4.4 -31.6L4.8 -39.8M4.8 -39.8L5.8 -35M5.8 -35L5.4 -28.2M4.4 -31.6L10.9 -27.9M10.9 -27.9L11.2 -36M11.2 -36L12.2 -31.3M12.2 -31.3L11.9 -24.5M0 0L10.9 -27.9"/><g class="j"><circle cx="0" cy="0" r="1.9"/><circle cx="-9.5" cy="-6.8" r="1.9"/><circle cx="-16.3" cy="-15.3" r="1.9"/><circle cx="-21.1" cy="-24.5" r="1.9"/><circle cx="-23.8" cy="-33.3" r="1.9"/><circle cx="-10.2" cy="-31.3" r="1.9"/><circle cx="-11.9" cy="-43.4" r="1.9"/><circle cx="-13" cy="-51.5" r="1.9"/><circle cx="-2.7" cy="-33.3" r="1.9"/><circle cx="-3" cy="-46.5" r="1.9"/><circle cx="-3.1" cy="-55.3" r="1.9"/><circle cx="4.4" cy="-31.6" r="1.9"/><circle cx="4.8" cy="-39.8" r="1.9"/><circle cx="5.8" cy="-35" r="1.9"/><circle cx="5.4" cy="-28.2" r="1.9"/><circle cx="10.9" cy="-27.9" r="1.9"/><circle cx="11.2" cy="-36" r="1.9"/><circle cx="12.2" cy="-31.3" r="1.9"/><circle cx="11.9" cy="-24.5" r="1.9"/></g><g class="a"><circle cx="-14" cy="-58.2" r="4.1"/><circle cx="-3.2" cy="-62.7" r="4.1"/></g></g></g></g>
-      </svg></div>
+    <div class="scene s4" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="aircursor/film.webp" data-src="aircursor/film.mp4"></video></div>
   </div>
   <span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
   <span class="pill" id="pill">TripMates · group travel</span>
@@ -456,7 +437,7 @@ html.cc .mi .st{--cur:none}
 .wc.pre{opacity:0;filter:blur(8px)}
 .wt{position:relative;aspect-ratio:4/3;margin:8px 8px 0;border-radius:2px;overflow:hidden}
 .wt video{position:absolute;top:7%;left:50%;height:86%;width:auto;aspect-ratio:402/874;translate:-50% 0;border-radius:12px;box-shadow:0 14px 30px -12px rgba(0,0,0,.5),0 0 0 3px #111;background:#111;object-fit:cover}
-.wt.art svg{position:absolute;inset:0;width:100%;height:100%}
+.wt.art video{top:50%;height:112%;aspect-ratio:1;translate:-50% -50%;border-radius:0;box-shadow:none;background:none}
 .wc .in{padding:14px 14px 12px;flex:1}
 .wc h3{font:700 17px/1.3 var(--head);margin:12px 0 12px;letter-spacing:-.01em}
 .wc ul{list-style:none;margin:0;padding:12px 0 0;border-top:1px dashed var(--line-hi)}
@@ -910,13 +891,13 @@ html.cc .mi .st{--cur:none}
 <!-- air cursor case study page -->
 <style>
 .achero{margin:24px 0 0;border-radius:4px;overflow:hidden;border:1px solid var(--line);display:grid;place-items:center;aspect-ratio:16/10}
-.achero svg{width:100%;height:100%}
+.achero{position:relative}.achero video{position:absolute;left:50%;top:50%;height:106%;aspect-ratio:1;translate:-50% -50%}
 .hnd{display:block;width:100%;max-width:120px;aspect-ratio:1;margin:0 auto}
 .hnd path{fill:none;stroke:var(--soft);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .hnd .j{fill:var(--ink)}.hnd .a{fill:var(--teal)}
 .hnd.clp path{stroke:var(--teal);stroke-width:3}
 .acg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
-.acg h3{font:700 15px/1.3 var(--head);margin:10px 0 4px}.acg .pc p{font-size:13px;color:var(--soft)}
+.acg .acv{display:block;width:100%;aspect-ratio:1;background:#000;border-radius:2px}.acg h3{font:700 15px/1.3 var(--head);margin:10px 0 4px}.acg .pc p{font-size:13px;color:var(--soft)}
 .acba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
 .acba figure{margin:0;border:1px solid var(--line);border-radius:4px;padding:18px 14px 14px;text-align:center}
 .acba .hs{display:flex;justify-content:center;align-items:center;gap:6px;min-height:120px}.acba .hs .hnd{margin:0;max-width:112px}
@@ -927,18 +908,21 @@ html.cc .mi .st{--cur:none}
 .abr>b{font-weight:500}.abr>div{display:flex;align-items:center;gap:10px}.abr.hd{font-size:12px;color:var(--label);align-items:end}.abr.hd>div{display:block}
 .abr i{flex:1;height:8px;background:var(--line)}.abr s{display:block;height:100%;width:var(--w);background:var(--soft);transition:width .9s var(--ease)}.abr s.g{background:var(--teal)}.rv0 .abr s{width:0}
 .abr em{flex:none;width:38px;font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink)}
-.acrings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0 12px;border-radius:4px;overflow:hidden;background:#1b2436}
+.acrings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0 12px;border-radius:4px;overflow:hidden;background:#1d1d1f}
 .acrings div{padding:18px 8px 14px;text-align:center;font-size:12px;color:#c6cddb}.acrings svg{display:block;margin:0 auto 8px;width:64px;height:64px}
-.acshots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.acshots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
-.acproto{margin-top:16px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#1b2436;height:min(640px,92vh)}
+.acwide{margin:20px 0 0}.acwide img{display:block;width:100%;height:auto;border-radius:4px;background:#000}.acwide figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+.ach{font:700 18px var(--head);margin:28px 0 0}
+.acba figure img{display:block;width:100%;height:auto;border-radius:3px}.acba figure:has(img){padding:10px 10px 14px;display:flex;flex-direction:column}.acba figure:has(img) img{margin:auto}
+.acproto{margin-top:16px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#10141c;height:min(640px,92vh)}
 .acproto iframe{display:block;width:100%;height:100%;border:0}
-@media (max-width:640px){.acg{grid-template-columns:repeat(2,minmax(0,1fr))}.abr{grid-template-columns:1fr 1fr;gap:8px 14px}.abr>b{grid-column:1/-1}.acrings{grid-template-columns:repeat(2,minmax(0,1fr))}.acproto{height:min(720px,92vh)}}
+.acset{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)}
+@media (max-width:640px){.acset{grid-template-columns:1fr}.acg{grid-template-columns:repeat(2,minmax(0,1fr))}.abr{grid-template-columns:1fr 1fr;gap:8px 14px}.abr>b{grid-column:1/-1}.acrings{grid-template-columns:repeat(2,minmax(0,1fr))}.acproto{height:min(720px,92vh)}}
 </style>
 <div class="page" id="aircursorpage" hidden>
   <div class="prog" id="aprog"></div>
   <aside class="side">
     <button class="back" data-back="work"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Work</button>
-    <div class="mini" aria-hidden="true" style="background:#1b2436"><b style="color:#c6cddb">Air Cursor</b></div>
+    <div class="mini" aria-hidden="true" style="background:#000"><b style="color:#c6cddb">Air Cursor</b></div>
     <h1><span>[W]</span>Air Cursor</h1>
     <p>Case study · Gesture control</p>
     <ol class="toc" id="atoc"></ol>
@@ -949,7 +933,7 @@ html.cc .mi .st{--cur:none}
       <p>Air Cursor is a Windows app that lets you control a laptop with your hand, using only the webcam. Point to move, tap your thumb to click, raise two fingers to drag.</p>
       <a class="btn3" href="#a-proto" data-jump="a-proto">Try the prototype<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
       <div class="facts"><div><span>My role</span><b>Concept, interaction design, testing</b></div><div><span>Scope</span><b>Windows app and website</b></div><div><span>Built with</span><b>Claude</b></div></div>
-      <div class="achero s4" aria-hidden="true" id="achero"></div>
+      <div class="achero s4"><video muted loop playsinline preload="none" data-poster="aircursor/film.webp" data-src="aircursor/film.mp4" aria-label="A polished metal cursor spins, turns into a hand that points and taps, then turns back"></video></div>
     </section>
 
     <section id="a-pivot">
@@ -965,7 +949,7 @@ html.cc .mi .st{--cur:none}
       <div class="kick">02 · The gestures</div>
       <h2>Five gestures and a clap</h2>
       <p>Each one has to be easy to remember, easy for a webcam to read, and hard to do by accident. A relaxed hand does nothing.</p>
-      <div class="acg"><div class="pc"><svg class="hnd" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 86L38.2 77.6M38.2 77.6L29.8 67.1M29.8 67.1L24 55.8M24 55.8L20.6 44.8M50 86L37.4 47.4M37.4 47.4L35.3 32.4M35.3 32.4L33.9 22.4M33.9 22.4L32.7 14.1M37.4 47.4L46.6 44.8M46.6 44.8L47.1 34.8M47.1 34.8L48.3 40.6M48.3 40.6L47.9 49M46.6 44.8L55.5 46.9M55.5 46.9L55.9 36.9M55.9 36.9L57.1 42.7M57.1 42.7L56.7 51.1M55.5 46.9L63.4 51.6M63.4 51.6L63.9 41.5M63.9 41.5L65.1 47.4M65.1 47.4L64.7 55.8M50 86L63.4 51.6"/><g class="j"><circle cx="50" cy="86" r="2.3"/><circle cx="38.2" cy="77.6" r="2.3"/><circle cx="29.8" cy="67.1" r="2.3"/><circle cx="24" cy="55.8" r="2.3"/><circle cx="20.6" cy="44.8" r="2.3"/><circle cx="37.4" cy="47.4" r="2.3"/><circle cx="35.3" cy="32.4" r="2.3"/><circle cx="33.9" cy="22.4" r="2.3"/><circle cx="46.6" cy="44.8" r="2.3"/><circle cx="47.1" cy="34.8" r="2.3"/><circle cx="48.3" cy="40.6" r="2.3"/><circle cx="47.9" cy="49" r="2.3"/><circle cx="55.5" cy="46.9" r="2.3"/><circle cx="55.9" cy="36.9" r="2.3"/><circle cx="57.1" cy="42.7" r="2.3"/><circle cx="56.7" cy="51.1" r="2.3"/><circle cx="63.4" cy="51.6" r="2.3"/><circle cx="63.9" cy="41.5" r="2.3"/><circle cx="65.1" cy="47.4" r="2.3"/><circle cx="64.7" cy="55.8" r="2.3"/></g><g class="a"><circle cx="32.7" cy="14.1" r="5"/></g></svg><h3>Point</h3><p>Moves the cursor</p></div><div class="pc"><svg class="hnd" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 86L38.2 77.6M38.2 77.6L29.8 67.1M29.8 67.1L31.5 57.4M31.5 57.4L41.6 54.1M50 86L37.4 47.4M37.4 47.4L35.3 32.4M35.3 32.4L33.9 22.4M33.9 22.4L32.7 14.1M37.4 47.4L46.6 44.8M46.6 44.8L47.1 34.8M47.1 34.8L48.3 40.6M48.3 40.6L47.9 49M46.6 44.8L55.5 46.9M55.5 46.9L55.9 36.9M55.9 36.9L57.1 42.7M57.1 42.7L56.7 51.1M55.5 46.9L63.4 51.6M63.4 51.6L63.9 41.5M63.9 41.5L65.1 47.4M65.1 47.4L64.7 55.8M50 86L63.4 51.6"/><g class="j"><circle cx="50" cy="86" r="2.3"/><circle cx="38.2" cy="77.6" r="2.3"/><circle cx="29.8" cy="67.1" r="2.3"/><circle cx="31.5" cy="57.4" r="2.3"/><circle cx="37.4" cy="47.4" r="2.3"/><circle cx="35.3" cy="32.4" r="2.3"/><circle cx="33.9" cy="22.4" r="2.3"/><circle cx="32.7" cy="14.1" r="2.3"/><circle cx="46.6" cy="44.8" r="2.3"/><circle cx="47.1" cy="34.8" r="2.3"/><circle cx="48.3" cy="40.6" r="2.3"/><circle cx="47.9" cy="49" r="2.3"/><circle cx="55.5" cy="46.9" r="2.3"/><circle cx="55.9" cy="36.9" r="2.3"/><circle cx="57.1" cy="42.7" r="2.3"/><circle cx="56.7" cy="51.1" r="2.3"/><circle cx="63.4" cy="51.6" r="2.3"/><circle cx="63.9" cy="41.5" r="2.3"/><circle cx="65.1" cy="47.4" r="2.3"/><circle cx="64.7" cy="55.8" r="2.3"/></g><g class="a"><circle cx="41.6" cy="54.1" r="5"/></g></svg><h3>Tap your thumb</h3><p>Clicks</p></div><div class="pc"><svg class="hnd" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 86L38.2 77.6M38.2 77.6L29.8 67.1M29.8 67.1L24 55.8M24 55.8L20.6 44.8M50 86L37.4 47.4M37.4 47.4L35.3 32.4M35.3 32.4L33.9 22.4M33.9 22.4L32.7 14.1M37.4 47.4L46.6 44.8M46.6 44.8L46.4 28.5M46.4 28.5L46.2 17.6M46.2 17.6L46 8.6M46.6 44.8L55.5 46.9M55.5 46.9L55.9 36.9M55.9 36.9L57.1 42.7M57.1 42.7L56.7 51.1M55.5 46.9L63.4 51.6M63.4 51.6L63.9 41.5M63.9 41.5L65.1 47.4M65.1 47.4L64.7 55.8M50 86L63.4 51.6"/><g class="j"><circle cx="50" cy="86" r="2.3"/><circle cx="38.2" cy="77.6" r="2.3"/><circle cx="29.8" cy="67.1" r="2.3"/><circle cx="24" cy="55.8" r="2.3"/><circle cx="20.6" cy="44.8" r="2.3"/><circle cx="37.4" cy="47.4" r="2.3"/><circle cx="35.3" cy="32.4" r="2.3"/><circle cx="33.9" cy="22.4" r="2.3"/><circle cx="46.6" cy="44.8" r="2.3"/><circle cx="46.4" cy="28.5" r="2.3"/><circle cx="46.2" cy="17.6" r="2.3"/><circle cx="55.5" cy="46.9" r="2.3"/><circle cx="55.9" cy="36.9" r="2.3"/><circle cx="57.1" cy="42.7" r="2.3"/><circle cx="56.7" cy="51.1" r="2.3"/><circle cx="63.4" cy="51.6" r="2.3"/><circle cx="63.9" cy="41.5" r="2.3"/><circle cx="65.1" cy="47.4" r="2.3"/><circle cx="64.7" cy="55.8" r="2.3"/></g><g class="a"><circle cx="32.7" cy="14.1" r="5"/><circle cx="46" cy="8.6" r="5"/></g></svg><h3>Raise two fingers</h3><p>Drags and selects</p></div><div class="pc"><svg class="hnd" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 86L38.2 77.6M38.2 77.6L29.8 67.1M29.8 67.1L21.4 58.3M21.4 58.3L13.9 50.7M50 86L37.4 47.4M37.4 47.4L35.3 32.4M35.3 32.4L33.9 22.4M33.9 22.4L32.7 14.1M37.4 47.4L46.6 44.8M46.6 44.8L46.4 28.5M46.4 28.5L46.2 17.6M46.2 17.6L46 8.6M46.6 44.8L55.5 46.9M55.5 46.9L57 31.9M57 31.9L58.1 21.9M58.1 21.9L59 13.5M55.5 46.9L63.4 51.6M63.4 51.6L66.7 40.2M66.7 40.2L68.9 32.7M68.9 32.7L70.7 26.4M50 86L63.4 51.6"/><g class="j"><circle cx="50" cy="86" r="2.3"/><circle cx="38.2" cy="77.6" r="2.3"/><circle cx="29.8" cy="67.1" r="2.3"/><circle cx="21.4" cy="58.3" r="2.3"/><circle cx="13.9" cy="50.7" r="2.3"/><circle cx="37.4" cy="47.4" r="2.3"/><circle cx="35.3" cy="32.4" r="2.3"/><circle cx="33.9" cy="22.4" r="2.3"/><circle cx="32.7" cy="14.1" r="2.3"/><circle cx="46.6" cy="44.8" r="2.3"/><circle cx="46.4" cy="28.5" r="2.3"/><circle cx="46.2" cy="17.6" r="2.3"/><circle cx="46" cy="8.6" r="2.3"/><circle cx="55.5" cy="46.9" r="2.3"/><circle cx="57" cy="31.9" r="2.3"/><circle cx="58.1" cy="21.9" r="2.3"/><circle cx="59" cy="13.5" r="2.3"/><circle cx="63.4" cy="51.6" r="2.3"/><circle cx="66.7" cy="40.2" r="2.3"/><circle cx="68.9" cy="32.7" r="2.3"/><circle cx="70.7" cy="26.4" r="2.3"/></g></svg><h3>Open palm</h3><p>Scrolls, or swipes back and forward</p></div><div class="pc"><svg class="hnd" viewBox="0 0 100 100" aria-hidden="true"><path d="M28 72L20.7 66.8M20.7 66.8L15.5 60.3M15.5 60.3L11.9 52.5M11.9 52.5L11.9 45.5M28 72L20.2 48.1M20.2 48.1L17.1 40.8M17.1 40.8L14 41.3M14 41.3L11.9 44.7M20.2 48.1L25.9 46.5M25.9 46.5L25.7 36.4M25.7 36.4L25.6 29.7M25.6 29.7L25.5 24.1M25.9 46.5L31.4 47.8M31.4 47.8L32.4 38.5M32.4 38.5L33 32.3M33 32.3L33.6 27.1M31.4 47.8L36.3 50.7M36.3 50.7L38.3 43.7M38.3 43.7L39.7 39M39.7 39L40.8 35.1M28 72L36.3 50.7"/><g class="j"><circle cx="28" cy="72" r="1.4"/><circle cx="20.7" cy="66.8" r="1.4"/><circle cx="15.5" cy="60.3" r="1.4"/><circle cx="11.9" cy="52.5" r="1.4"/><circle cx="20.2" cy="48.1" r="1.4"/><circle cx="17.1" cy="40.8" r="1.4"/><circle cx="14" cy="41.3" r="1.4"/><circle cx="25.9" cy="46.5" r="1.4"/><circle cx="25.7" cy="36.4" r="1.4"/><circle cx="25.6" cy="29.7" r="1.4"/><circle cx="25.5" cy="24.1" r="1.4"/><circle cx="31.4" cy="47.8" r="1.4"/><circle cx="32.4" cy="38.5" r="1.4"/><circle cx="33" cy="32.3" r="1.4"/><circle cx="33.6" cy="27.1" r="1.4"/><circle cx="36.3" cy="50.7" r="1.4"/><circle cx="38.3" cy="43.7" r="1.4"/><circle cx="39.7" cy="39" r="1.4"/><circle cx="40.8" cy="35.1" r="1.4"/></g><g class="a"><circle cx="11.9" cy="45.5" r="3.1"/><circle cx="11.9" cy="44.7" r="3.1"/></g><path d="M72 72L79.3 66.8M79.3 66.8L84.5 60.3M84.5 60.3L88.1 52.5M88.1 52.5L88.1 45.5M72 72L79.8 48.1M79.8 48.1L82.9 40.8M82.9 40.8L86 41.3M86 41.3L88.1 44.7M79.8 48.1L74.1 46.5M74.1 46.5L74.3 36.4M74.3 36.4L74.4 29.7M74.4 29.7L74.5 24.1M74.1 46.5L68.6 47.8M68.6 47.8L67.6 38.5M67.6 38.5L67 32.3M67 32.3L66.4 27.1M68.6 47.8L63.7 50.7M63.7 50.7L61.7 43.7M61.7 43.7L60.3 39M60.3 39L59.2 35.1M72 72L63.7 50.7"/><g class="j"><circle cx="72" cy="72" r="1.4"/><circle cx="79.3" cy="66.8" r="1.4"/><circle cx="84.5" cy="60.3" r="1.4"/><circle cx="88.1" cy="52.5" r="1.4"/><circle cx="79.8" cy="48.1" r="1.4"/><circle cx="82.9" cy="40.8" r="1.4"/><circle cx="86" cy="41.3" r="1.4"/><circle cx="74.1" cy="46.5" r="1.4"/><circle cx="74.3" cy="36.4" r="1.4"/><circle cx="74.4" cy="29.7" r="1.4"/><circle cx="74.5" cy="24.1" r="1.4"/><circle cx="68.6" cy="47.8" r="1.4"/><circle cx="67.6" cy="38.5" r="1.4"/><circle cx="67" cy="32.3" r="1.4"/><circle cx="66.4" cy="27.1" r="1.4"/><circle cx="63.7" cy="50.7" r="1.4"/><circle cx="61.7" cy="43.7" r="1.4"/><circle cx="60.3" cy="39" r="1.4"/><circle cx="59.2" cy="35.1" r="1.4"/></g><g class="a"><circle cx="88.1" cy="45.5" r="3.1"/><circle cx="88.1" cy="44.7" r="3.1"/></g></svg><h3>Pinch with both hands</h3><p>Zooms in and out</p></div><div class="pc"><svg class="hnd clp" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 50h16l4-10 5 24 5-42 5 56 5-34 4 6h6l4-16 5 34 5-46 5 40 4-12h12"/></svg><h3>Double clap</h3><p>Turns the camera on or off</p></div></div>
+      <div class="acg"><div class="pc"><video class="acv" muted loop playsinline preload="none" data-poster="aircursor/point.webp" data-src="aircursor/point.mp4" aria-hidden="true"></video><h3>Point</h3><p>Moves the cursor</p></div><div class="pc"><video class="acv" muted loop playsinline preload="none" data-poster="aircursor/tap.webp" data-src="aircursor/tap.mp4" aria-hidden="true"></video><h3>Tap your thumb</h3><p>Clicks</p></div><div class="pc"><video class="acv" muted loop playsinline preload="none" data-poster="aircursor/drag.webp" data-src="aircursor/drag.mp4" aria-hidden="true"></video><h3>Raise two fingers</h3><p>Drags and selects</p></div><div class="pc"><video class="acv" muted loop playsinline preload="none" data-poster="aircursor/palm.webp" data-src="aircursor/palm.mp4" aria-hidden="true"></video><h3>Open palm</h3><p>Scrolls, or swipes back and forward</p></div><div class="pc"><video class="acv" muted loop playsinline preload="none" data-poster="aircursor/zoom.webp" data-src="aircursor/zoom.mp4" aria-hidden="true"></video><h3>Pinch with both hands</h3><p>Zooms in and out</p></div><div class="pc"><video class="acv" muted loop playsinline preload="none" data-poster="aircursor/clap.webp" data-src="aircursor/clap.mp4" aria-hidden="true"></video><h3>Double clap</h3><p>Turns the camera on or off</p></div></div>
     </section>
 
     <section id="a-changes">
@@ -992,16 +976,26 @@ html.cc .mi .st{--cur:none}
       <p>A mouse button clicks under your finger. A gesture gives you nothing back, so the ring around the cursor has to. It changes with every action.</p>
       <div class="acrings">
         <div><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="13" fill="none" stroke="#fff" stroke-width="2.5"/></svg>Moving</div>
-        <div><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="#0091ff" stroke-opacity=".5" stroke-width="2"/><circle cx="32" cy="32" r="9" fill="#0091ff" stroke="#fff" stroke-width="2.5"/></svg>Clicking</div>
-        <div><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="11" fill="#0091ff" stroke="#fff" stroke-width="2.5"/><rect x="4" y="42" width="56" height="18" rx="9" fill="#fff" fill-opacity=".2"/><text x="32" y="54.5" fill="#fff" font-size="10" font-weight="600" text-anchor="middle" font-family="system-ui">Dragging</text></svg>Dragging</div>
-        <div><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="17" fill="none" stroke="#0091ff" stroke-width="2.5"/><path d="M27 10l5-5 5 5M27 54l5 5 5-5M10 27l-5 5 5 5M54 27l5 5-5 5" fill="none" stroke="#0091ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Open palm</div>
+        <div><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="#2997ff" stroke-opacity=".5" stroke-width="2"/><circle cx="32" cy="32" r="9" fill="#2997ff" stroke="#fff" stroke-width="2.5"/></svg>Clicking</div>
+        <div><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="11" fill="#2997ff" stroke="#fff" stroke-width="2.5"/><rect x="4" y="42" width="56" height="18" rx="9" fill="#fff" fill-opacity=".2"/><text x="32" y="54.5" fill="#fff" font-size="10" font-weight="600" text-anchor="middle" font-family="system-ui">Dragging</text></svg>Dragging</div>
+        <div><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="17" fill="none" stroke="#2997ff" stroke-width="2.5"/><path d="M27 10l5-5 5 5M27 54l5 5 5-5M10 27l-5 5 5 5M54 27l5 5-5 5" fill="none" stroke="#2997ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Open palm</div>
       </div>
-      <p>For the rest I followed Apple's Human Interface Guidelines: a small glass pill that says what's happening, and a setup window where each gesture is shown moving, in light and dark.</p>
-      <div class="acshots"><img loading="lazy" decoding="async" src="aircursor/setup-light.webp" width="1120" height="1280" alt="The Air Cursor setup window in light mode, listing the five hand gestures with a small animated hand beside each"><img loading="lazy" decoding="async" src="aircursor/setup-dark.webp" width="1120" height="1280" alt="The same setup window in dark mode"></div>
+      <p>A small glass pill at the top of the screen says the same thing in words, and shows your hand as the camera sees it.</p>
+    </section>
+
+    <section id="a-redesign">
+      <div class="kick">06 · The redesign</div>
+      <h2>Let the hand do the explaining</h2>
+      <p>By version 0.9 the gestures worked, but the app explained them with small line drawings and a sentence each. I wanted version 1.0 to feel like something Apple would make: one idea, shown large, with very little to read.</p>
+      <p>The idea was a metal cursor that turns into a hand and back. It says what the app does before you read a word. So I built everything else around that one object: the website opens with it, the hand shows every gesture, and the cursor is the app's icon.</p>
+      <figure class="acwide"><img loading="lazy" decoding="async" src="aircursor/website.webp" width="1680" height="720" alt="The website's gesture demo: a metal hand raises two fingers while a file is dragged to a folder on the screen beside it"><figcaption>On the website, the screen follows the hand frame by frame.</figcaption></figure>
+      <h3 class="ach">Setup became something you do</h3>
+      <div class="acba acset"><figure class="was"><img loading="lazy" decoding="async" src="aircursor/setup-light.webp" width="1120" height="1280" alt="The old setup window, a list of five gestures with a small line drawing beside each"><figcaption><b>Before: read a list</b>Five pages that started over each time you opened them</figcaption></figure><figure><img loading="lazy" decoding="async" src="aircursor/settings.webp" width="1960" height="1180" alt="The new Settings window, open on Gestures, with the metal hand tapping its thumb and green ticks on the gestures already practised"><figcaption><b>Now: watch it, then try it</b>Turn on the camera and copy the hand. Each gesture gets a tick when Air Cursor sees it</figcaption></figure></div>
+      <p>The guided setup now runs once. After that, the same window is a normal settings page.</p>
     </section>
 
     <section id="a-proto">
-      <div class="kick">06 · Prototype</div>
+      <div class="kick">07 · Prototype</div>
       <h2>Try it yourself</h2>
       <p id="aprotop">No camera needed. This runs the app's real gesture code, with your mouse standing in for the hand. Watch the hand in the corner change as you click, drag and scroll.</p>
       <div class="acproto"><iframe data-src="acproto/index.html" title="Interactive prototype: Air Cursor" loading="lazy"></iframe></div>
@@ -1010,7 +1004,7 @@ html.cc .mi .st{--cur:none}
     <section id="a-now">
       <div class="kick">Where it is now</div>
       <h2>Out in the world</h2>
-      <p>Air Cursor is free to download for Windows and updates itself. The video never leaves the laptop. On a Mac it can already see your hand, but it can't move the cursor yet.</p>
+      <p>Air Cursor 1.0 is free to download for Windows and updates itself. The video never leaves the laptop. On a Mac it can already see your hand, but it can't move the cursor yet.</p>
       <p>I'm still improving it to make the experience better. Next, I want to watch people use it for the first time without explaining anything.</p>
       <p style="color:var(--ink)">Thanks for reading.</p>
       <div class="next" style="margin-top:28px"><a href="#work">← All work</a><a href="https://air-cursor-app.vercel.app/" target="_blank" rel="noopener">Get Air Cursor ↗</a></div>
@@ -1269,8 +1263,7 @@ const WORK=[
 ];
 if(!DRAFT_OK)WORK.pop();
 {
- const acArt=document.querySelector('.scene.s4')?.innerHTML;
- const thumb=w=>w.th==='aircursor'?`<div class="wt s4 art">${acArt}</div>`:`<div class="wt ${w.th==='tripmates'?'s2':'s3'}"><video muted loop playsinline preload="none" data-poster="work/${w.th}.webp?v=3" data-src="work/${w.th}.mp4?v=3"></video></div>`;
+ const thumb=w=>w.th==='aircursor'?`<div class="wt s4 art"><video muted loop playsinline preload="none" data-poster="aircursor/film.webp" data-src="aircursor/film.mp4"></video></div>`:`<div class="wt ${w.th==='tripmates'?'s2':'s3'}"><video muted loop playsinline preload="none" data-poster="work/${w.th}.webp?v=3" data-src="work/${w.th}.mp4?v=3"></video></div>`;
  const arrow='<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
  document.getElementById('wgrid').innerHTML=WORK.map(w=>`<article class="wc pre">${thumb(w)}<div class="in"><div class="meta"><span>${w.k}</span><b style="color:var(--teal)">${w.n}</b></div><h3>${w.t}</h3><ul>${w.p.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="wcta">${w.links.map(([l,u])=>`<a class="cta" href="${u}"${u[0]==='#'?'':' target="_blank" rel="noopener"'}>${l}${arrow}</a>`).join('')}</div></article>`).join('');
  const wio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}));
@@ -1320,12 +1313,13 @@ if(DRAFT_OK){
   {t:'Drag',h:'Drag: from timing to a shape',was:['Tap, then tap and hold','A second press, quickly'],now:['Two fingers','Raise the middle finger'],a:['tap','tap'],b:['two'],p:'Borrowed from trackpads, so there was little to learn. In use it didn\'t work reliably, and every click had to wait a moment in case a second press was coming.',s:'Raise your middle finger to grab and lower it to drop. A shape is easier to read than timing, and clicks became instant again.'},
   {t:'Open palm',h:'Open palm: from windows to scrolling',was:['Swipe down, swipe up','Minimise and restore a window'],now:['Move up or down','Scroll the page'],a:['palm'],b:['palm'],p:'An open hand is the easiest gesture to make, and minimising windows was a poor use of it. Scrolling is what you do all day.',s:'An open palm now scrolls, and swiping sideways goes back or forward. It has to rest still first, so just raising your hand doesn\'t move the page.'}];
  const ap=document.getElementById('aircursorpage'),tocEl=document.getElementById('atoc');
- const toc=[['a-intro','Overview'],['a-pivot','The pivot'],['a-gestures','The gestures'],['a-changes','What changed'],['a-clap','False alarms'],['a-interface','The interface'],['a-proto','Prototype']];
+ const toc=[['a-intro','Overview'],['a-pivot','The pivot'],['a-gestures','The gestures'],['a-changes','What changed'],['a-clap','False alarms'],['a-interface','The interface'],['a-redesign','The redesign'],['a-proto','Prototype']];
  tocEl.innerHTML=toc.map(([id,t],i)=>`<li><a href="#${id}" data-t="${id}"><span>${String(i).padStart(2,'0')}</span>${t}</a></li>`).join('');
  tocEl.onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.getElementById(a.dataset.t).scrollIntoView({behavior:'smooth'})};
  ap.querySelectorAll('[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.jump).scrollIntoView({behavior:'smooth'})});
  if(touchUI)document.getElementById('aprotop').textContent='This runs the app\'s real gesture code with a simulated hand. On a computer, you can take over with your mouse.';
- document.getElementById('achero').innerHTML=document.querySelector('.scene.s4').innerHTML;
+ {const still=matchMedia('(prefers-reduced-motion: reduce)'),vio=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(!on||still.matches)return v.pause();if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}),{threshold:.25});
+ ap.querySelectorAll('.cs video').forEach(v=>vio.observe(v))}
  const tabs=document.getElementById('atabs'),body=document.getElementById('abody');let ti=0;
  tabs.innerHTML=CH.map((c,i)=>`<button role="tab" data-i="${i}" aria-selected="${i===0}">${c.t}<i>0${i+1}</i></button>`).join('');
  const show=i=>{ti=i;[...tabs.children].forEach((b,k)=>b.setAttribute('aria-selected',k===i));const c=CH[i];

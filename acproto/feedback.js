@@ -7,8 +7,8 @@
 // system blue for anything active, a HUD material for labels. The cursor ring itself
 // stays white with a dark shadow, like the system pointer, so it shows on any content.
 const SCHEMES = {
-  dark:  { accent: '#0091FF', red: '#FF4245', hud: 'rgba(40,40,42,0.80)', rimHi: 'rgba(255,255,255,0.50)', rimLo: 'rgba(255,255,255,0.05)', sheen: 'rgba(255,255,255,0.10)', label: 'rgba(255,255,255,0.90)', errLabel: '#FF6165' },
-  light: { accent: '#0088FF', red: '#FF383C', hud: 'rgba(248,248,250,0.82)', rimHi: 'rgba(255,255,255,0.95)', rimLo: 'rgba(0,0,0,0.10)', sheen: 'rgba(255,255,255,0.55)', label: 'rgba(0,0,0,0.85)', errLabel: '#E9152D' },
+  dark:  { accent: '#2997FF', red: '#FF4245', hud: 'rgba(40,40,42,0.80)', rimHi: 'rgba(255,255,255,0.50)', rimLo: 'rgba(255,255,255,0.05)', sheen: 'rgba(255,255,255,0.10)', label: 'rgba(255,255,255,0.90)', errLabel: '#FF6165' },
+  light: { accent: '#0071E3', red: '#FF383C', hud: 'rgba(248,248,250,0.82)', rimHi: 'rgba(255,255,255,0.95)', rimLo: 'rgba(0,0,0,0.10)', sheen: 'rgba(255,255,255,0.55)', label: 'rgba(0,0,0,0.85)', errLabel: '#E9152D' },
 };
 const darkQuery = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
 const motionQuery = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
@@ -25,7 +25,7 @@ function glassEdge(ctx, S, top, bottom, error = false) {
   ctx.strokeStyle = error ? S.red : g; ctx.lineWidth = error ? 1.2 : 1; ctx.stroke();
 }
 const scheme = () => SCHEMES[!darkQuery || darkQuery.matches ? 'dark' : 'light'];
-const FONT = '600 13px -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif';
+const FONT = '600 13px -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif';
 const lerp = (a, b, t) => a + (b - a) * t;
 
 const LOOK = {
